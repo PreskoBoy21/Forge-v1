@@ -5,6 +5,7 @@
 .o{color:#FF6A1A}.r{color:#FF4A4A}.g{color:#2BD46B}
 .lab{position:absolute;top:600px;width:540px;text-align:center;font-family:A;font-size:64px;text-transform:uppercase}
 .kc{position:absolute;top:1300px;width:540px;text-align:center;font-family:A;font-size:120px}
+.lab small{display:block;margin-top:6px;font-family:I;font-weight:800;font-size:32px;letter-spacing:.15em;color:#bdbdbd}
 .kc small{display:block;font-family:I;font-weight:800;font-size:28px;letter-spacing:.25em;color:#9a9a9a}
 #labL{left:0}#labR{left:540px}
 #div{position:absolute;left:538px;top:600px;width:4px;height:860px;background:linear-gradient(#FF6A1A00,#FF6A1A,#FF6A1A00)}
@@ -20,14 +21,16 @@
 <script src="food.js"></script>
 <script>
 const CFG=window.CFG||{};const $=id=>document.getElementById(id), cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), eo=t=>1-Math.pow(1-t,3), ob=t=>{const c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
-$('hook').innerHTML=CFG.hook;$('labL').innerHTML=CFG.L.label;$('labL').style.color=CFG.L.col;$('labR').innerHTML=CFG.R.label;$('labR').style.color=CFG.R.col;
+$('hook').innerHTML=CFG.hook;
+if(CFG.css){const st=document.createElement('style');st.textContent=CFG.css;document.head.appendChild(st);}
+if(CFG.panel)document.querySelectorAll('svg>rect').forEach(r=>{r.setAttribute('y',CFG.panel[0]);r.setAttribute('height',CFG.panel[1]);});$('labL').innerHTML=CFG.L.label;$('labL').style.color=CFG.L.col;$('labR').innerHTML=CFG.R.label;$('labR').style.color=CFG.R.col;
 function side(id,sd,ox,t,dim){let h='',kc=0;sd.items.forEach(it=>{if(t<it.t)return;const a=cl((t-it.t)/.45),y=(1-ob(a))*-260;kc+=it.kcal||0;
   h+=`<g transform="translate(${ox+it.x},${it.y+y}) scale(${it.s||1})" opacity="${cl(a*3)}">${FOOD[it.kind]()}</g>`;});
   const g=$(id);g.innerHTML=h;g.style.opacity=dim?.35:1;return kc;}
 window.render=function(t){
   const cur=[...CFG.lines].reverse().find(l=>t>=l.at)||{side:'both'};
   const kL=side('gL',CFG.L,0,t,cur.side==='R'),kR=side('gR',CFG.R,540,t,cur.side==='L');
-  const sk=(el,v,sd)=>{el.innerHTML=`<small>CALORIES</small><span style="color:${sd.col}">${Math.round(v)}</span>`;};
+  const sk=(el,v,sd)=>{el.innerHTML=`<small>${CFG.unit||'CALORIES'}</small><span style="color:${sd.col}">${Math.round(v)}${CFG.suffix||''}</span>`;};
   sk($('kL'),kL,CFG.L);sk($('kR'),kR,CFG.R);
   $('labL').style.opacity=cur.side==='R'?.35:1;$('labR').style.opacity=cur.side==='L'?.35:1;
   $('hook').style.transform=`scale(${1+.05*(1-cl(t/.3))})`;

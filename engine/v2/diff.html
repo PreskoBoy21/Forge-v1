@@ -35,12 +35,14 @@
 const CFG=window.CFG||{};
 const $=id=>document.getElementById(id), cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 $('hook').innerHTML=CFG.hook;
+if(CFG.css){const st=document.createElement('style');st.textContent=CFG.css;document.head.appendChild(st);}
+if(CFG.panel)['pL','pR'].forEach(i=>{const r=document.getElementById(i);r.setAttribute('y',CFG.panel[0]);r.setAttribute('height',CFG.panel[1]);});
 const PER=CFG.per||3.2;const phase=t=>{const c=t%PER,f=PER/3.2;return c<1.3*f?ease(c/(1.3*f)):c<1.6*f?1:c<2.6*f?1-ease((c-1.6*f)/f):0};const _p=t=>{const c=t%3.2;return c<1.3?ease(c/1.3):c<1.6?1:c<2.6?1-ease((c-1.6)/1):0};
 const SD={L:Object.assign({ex:'squat',arg:true,label:'✕ Wrong',col:'#FF4A4A',calls:[['knee','KNEES',20],['heel','HEELS UP',-1]]},CFG.L||{}),R:Object.assign({ex:'squat',arg:false,label:'✓ Right',col:'#2BD46B',calls:[['hip','GLUTES',-1],['knee','QUADS',20]]},CFG.R||{})};
 $('labL').innerHTML=SD.L.label;$('labL').style.color=SD.L.col;$('labR').innerHTML=SD.R.label;$('labR').style.color=SD.R.col;
 if(CFG.tintL)document.querySelector('#bgL stop').setAttribute('stop-color',CFG.tintL);if(CFG.tintR)document.querySelector('#bgR stop').setAttribute('stop-color',CFG.tintR);
 function drawSide(g,sd,k,ox,focus,t){
-  g.innerHTML='';const s=1.62,cx=ox+270,ty=1420;
+  g.innerHTML='';const s=1.62,cx=ox+270,ty=CFG.ty||1420;
   const CAM=Math.floor(t/2.5)%2,cu=cl((t%2.5)/.35),z=(CAM?1+.05*cu:1.05-.05*cu)*(1+.04*focus);
   const es=s*z, ex=cx-(CFG.cx||292)*es, ey=ty-528*es;g.setAttribute('transform',`translate(${ex},${ey}) scale(${es})`);
   const F=new Fig(g);F.el('ellipse',{cx:300,cy:528,rx:170,ry:10,fill:sd.col,opacity:.14});

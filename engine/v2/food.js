@@ -41,3 +41,14 @@ Object.assign(FOOD,{
  soda:()=>`<rect x="-34" y="-70" width="68" height="140" rx="12" fill="#e53935"/><rect x="-34" y="-70" width="68" height="14" rx="6" fill="#bdbdbd"/><rect x="-34" y="-10" width="68" height="30" fill="#fff" opacity=".85"/>`,
  water:()=>`<rect x="-30" y="-66" width="60" height="136" rx="16" fill="#81d4fa" opacity=".55" stroke="#4fc3f7" stroke-width="3"/><rect x="-14" y="-84" width="28" height="20" rx="4" fill="#0288d1"/>`,
 });
+
+Object.assign(FOOD,{
+ croissant:()=>`<ellipse cx="0" cy="44" rx="120" ry="12" fill="#000" opacity=".35"/>
+  <path d="M-118,22 Q-130,-6 -96,-18 Q-60,-62 0,-66 Q60,-62 96,-18 Q130,-6 118,22 Q90,30 70,10 Q40,34 0,34 Q-40,34 -70,10 Q-90,30 -118,22 Z" fill="#d98e3a"/>
+  <g stroke="#9c5a1c" stroke-width="6" fill="none" stroke-linecap="round" opacity=".75"><path d="M-62,-40 Q-50,-6 -40,26"/><path d="M-20,-60 Q-12,-14 -8,32"/><path d="M20,-60 Q12,-14 8,32"/><path d="M62,-40 Q50,-6 40,26"/></g>
+  <path d="M-60,-48 Q0,-70 60,-48" stroke="#f2c27a" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>`,
+ juice:()=>`<ellipse cx="0" cy="74" rx="54" ry="9" fill="#000" opacity=".35"/>
+  <path d="M-48,-76 L48,-76 L38,72 L-38,72 Z" fill="#ffffff" opacity=".18"/>
+  <path d="M-44,-46 L44,-46 L37,68 L-37,68 Z" fill="#FFA726"/><path d="M-44,-46 L44,-46 L43,-34 L-43,-34 Z" fill="#FFCC80"/>
+  <circle cx="40" cy="-70" r="26" fill="#FB8C00"/><circle cx="40" cy="-70" r="19" fill="#FFB74D"/><g stroke="#FB8C00" stroke-width="3"><path d="M40,-89 L40,-51"/><path d="M21,-70 L59,-70"/></g>`,
+});

@@ -75,3 +75,5 @@
 - 2026-11-27 | 20:30 | how-to-squat-5-steps (pre-scheduled) | How to squat in 5 steps | solo.html steps | 440612932
 - 2026-11-28 | 18:00 | 4pm-snack-300kcal (pre-scheduled) | Hungry at 4 pm? Same 300 kcal | choc bar vs yogurt+berries+popcorn | 440700387
 - 2026-11-28 | 20:30 | best-4-barbell-lifts (pre-scheduled) | 4 barbell lifts every lifter needs | solo.html list | 440613031
+- 2026-11-29 | 18:00 | breakfast-croissant-vs-eggs (FOOD REEL, SAME CALORIES #03, 1-in-5 CTA) | Croissant or eggs? Both ≈ 400 kcal | croissant 70 g + OJ 250 ml = 396 kcal / 7 g P vs 2 eggs + 200 g 0% Greek yogurt + 100 g blueberries + 32 g toast = 399 kcal / 38 g P, ends 'Want this done for you daily? Early access in bio.' | 446169960
+- 2026-11-29 | 20:30 | squat-vs-rdl-hamstrings (KNOW THE DIFFERENCE #04) | Squats barely grow your hamstrings | Kubo 2019: 10 wk squats → quads/glutes grew, hamstrings no change; RDL stretches them under load | 446169970
