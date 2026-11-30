@@ -12,3 +12,21 @@
 - Targets: IG back to ≥ 1.5k avg views/reel, +100 followers across IG/TikTok/FB.
 - Test of the week: which quiz format wins on TikTok (TikTok was flat ~700 for every reel) — log views per format daily.
 - Mix: 14 quiz reels (max 1 myth/day), 7 stories teasing the 12:00 reel.
+
+## Week of 2026-11-30 — NEW PLAN week 2 (Chief Marketing Agent, Mon 2026-11-30)
+**Last week (posts 11-23..11-29, numbers at 13 h–7 d old):**
+| slot / format | IG views (each) | IG avg | TT avg | IG saves+shares per 1k |
+|---|---|---|---|---|
+| 18:00 food (food.html ×4, week.html ×1, croissant ×1) | 1,296 · 485 · 1,267 · 1,492 · 1,400 · 216 (13 h) | 1,188 (n=5, excl. 13 h) | 617 | 3.9 · 0 · 0 · 14.1 · 0 |
+| 20:30 training (diff ×3, solo ×3) | 1,278 · 167 · 153 · 157 · 192 · 207 (13 h) | 359 (median ~180) | 558 | 5.5 (RDL) · 6.0 · 0 · 0 · 0 · 4.8 |
+- Best: weekend trap (week.html) 1,492 IG / 5 saves + 16 shares; RDL vs deadlift 1,278. Worst: barbell row diff 153, how to squat 157.
+- **North Star (new followers/week): +3** — IG 16 → 18 (+2, on 11-29), TikTok 38 → 39 (+1). TT profile views 0.
+- **Waitlist sign-ups by source: 0** (no rows at all, early-ig / early-tt). Bio link clicks: not exposed by Metricool. → still can't tell "broken link" from "nobody clicks" — asked Presko to check both bios.
+- **Format verdicts:** none yet. food.html series started 11-24 → earliest verdict 12-03 (≥6 posts AND ≥10 days). Training (diff/solo) also <10 days.
+- **Last week's test** (quiz format on TikTok): KILLED/superseded — quiz formats were retired 11-22; TikTok stayed flat 520–805 for every v2 format, so format isn't TikTok's lever.
+**This week's ONE test (ICE):** 20:30 = a second food/fat-loss reel instead of a training reel (Impact 7 × Confidence 7 × Ease 9 = 441; beat "number-first hook" 7×5×8 = 280 and "IG trial reel" 5×4×7 = 140).
+- Hypothesis: a food/fat-loss reel at 20:30 gets ≥ 2× the IG views of last week's 20:30 training median (~180 → ≥ 360 at 48 h) and ≥ 3 saves+shares per 1k. Max one 'X vs Y' training reel this week, only if a genuinely new contrast exists.
+- Decides Dec 8: keep 2 reels/day only if the 20:30 food reels clear the bar; otherwise 1 reel at 18:00.
+**Targets:** food reels IG avg ≥ 1,000 at 48 h · North Star ≥ +10 · first 5 waitlist sign-ups · ≥ 6 saves+shares per 1k on the 18:00 reels.
+**Mix:** 14 reels = 12 value (food/fat loss, 1–2 contrast training) + 2 '1-in-5' CTA reels (12-02 18:00, 12-04 20:30 or 12-05 18:00). No real app recordings in media/app/ yet → CTA line only.
+**Waiting on Presko:** both bios → early/?src=ig and ?src=tt; real iOS screen recordings into media/app/; Stripe founder offer (not mentioned until confirmed).
