@@ -52,3 +52,16 @@ Object.assign(FOOD,{
   <path d="M-44,-46 L44,-46 L37,68 L-37,68 Z" fill="#FFA726"/><path d="M-44,-46 L44,-46 L43,-34 L-43,-34 Z" fill="#FFCC80"/>
   <circle cx="40" cy="-70" r="26" fill="#FB8C00"/><circle cx="40" cy="-70" r="19" fill="#FFB74D"/><g stroke="#FB8C00" stroke-width="3"><path d="M40,-89 L40,-51"/><path d="M21,-70 L59,-70"/></g>`,
 });
+
+Object.assign(FOOD,{
+ wrap:()=>`<ellipse cx="0" cy="58" rx="130" ry="12" fill="#000" opacity=".35"/>
+  <path d="M-120,40 L-70,-50 Q-40,-66 -10,-50 L-60,40 Z" fill="#e8c48a" stroke="#c9a064" stroke-width="3"/>
+  <ellipse cx="-40" cy="-46" rx="30" ry="14" fill="#f3d9a8" transform="rotate(25 -40 -46)"/>
+  <ellipse cx="-38" cy="-46" rx="20" ry="8" fill="#c98a4b" transform="rotate(25 -38 -46)"/><circle cx="-48" cy="-50" r="5" fill="#e53935"/><circle cx="-30" cy="-42" r="4" fill="#fafafa"/>
+  <path d="M0,40 L50,-50 Q80,-66 110,-50 L60,40 Z" fill="#e8c48a" stroke="#c9a064" stroke-width="3"/>
+  <ellipse cx="80" cy="-46" rx="30" ry="14" fill="#f3d9a8" transform="rotate(25 80 -46)"/>
+  <ellipse cx="82" cy="-46" rx="20" ry="8" fill="#c98a4b" transform="rotate(25 82 -46)"/><circle cx="72" cy="-50" r="5" fill="#e53935"/><circle cx="90" cy="-42" r="4" fill="#fafafa"/>
+  <g fill="#c9a064" opacity=".7"><circle cx="-80" cy="10" r="4"/><circle cx="30" cy="0" r="4"/><circle cx="40" cy="24" r="3"/></g>`,
+ tortilla:()=>`<ellipse cx="0" cy="18" rx="120" ry="30" fill="#000" opacity=".3"/><ellipse cx="0" cy="0" rx="120" ry="34" fill="#e8c48a" stroke="#c9a064" stroke-width="3"/><g fill="#c9a064" opacity=".7"><circle cx="-50" cy="-6" r="5"/><circle cx="20" cy="8" r="4"/><circle cx="60" cy="-10" r="5"/><circle cx="-10" cy="-16" r="3"/></g>`,
+ cheese:()=>`<ellipse cx="0" cy="36" rx="70" ry="10" fill="#000" opacity=".3"/><circle cx="-26" cy="4" r="32" fill="#fafafa" stroke="#e0e0e0" stroke-width="3"/><circle cx="26" cy="10" r="28" fill="#f5f5f5" stroke="#e0e0e0" stroke-width="3"/><ellipse cx="-34" cy="-6" rx="10" ry="6" fill="#fff"/>`,
+});
