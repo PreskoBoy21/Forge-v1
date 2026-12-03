@@ -131,7 +131,13 @@ export const useTrain = create<TrainState>()(
       overrides: {},
       customPlan: null,
       setCustomPlan: (plan) => {
-        set({ customPlan: plan && plan.length ? plan : null, pickedDay: null });
+        const next = plan && plan.length ? plan : null;
+        const picked = get().pickedDay;
+        set({
+          customPlan: next,
+          pickedDay:
+            next && picked && picked.index < next.length ? picked : null,
+        });
         void pushSettings().catch(() => undefined);
       },
       pickedDay: null,
@@ -151,6 +157,7 @@ export const useTrain = create<TrainState>()(
       start: (easy = false) => {
         if (get().active) return;
         const plan = planToday(get().history, easy);
+        if (!plan.moves.length) return;
         track('workout_started', { day: plan.name, easy });
         set({
           active: {

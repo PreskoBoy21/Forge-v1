@@ -51,5 +51,10 @@ export {
   X,
   Download,
   Zap,
+  Star,
+  ChevronUp,
+  ChevronDown,
+  ChevronLeft,
+  Undo2,
   type LucideIcon,
 } from 'lucide-react-native';
