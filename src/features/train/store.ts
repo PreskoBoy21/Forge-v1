@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware';
 
 import { useOnboardingDraft } from '@/features/onboarding/draft-store';
 import { nextWeight, pickSplit } from '@/features/plan/engine';
+import { isUuid, localDate, uuid } from '@/lib/id';
 import { track } from '@/lib/telemetry';
 import { deviceStorage } from '@/lib/storage';
 
@@ -12,13 +13,20 @@ import {
   lastSessionFor,
   startingWeight,
   todaysDay,
+  type DayTemplate,
   type EquipmentAccess,
   type LoggedSet,
   type PlanOverrides,
   type PlannedMove,
   type WorkoutLog,
 } from './program';
-import { pushWorkout } from './sync';
+import {
+  deleteRemoteWorkout,
+  mergeWorkouts,
+  pullWorkouts,
+  pushWorkout,
+} from './sync';
+import { pushSettings } from '@/features/settings/sync';
 
 export type ActiveMove = PlannedMove & {
   targetKg: number;
@@ -37,6 +45,13 @@ export type ActiveWorkout = {
 type TrainState = {
   history: WorkoutLog[];
   overrides: PlanOverrides;
+  /** The user's own schedule (plan editor / scanned plan). null = Forge plan. */
+  customPlan: DayTemplate[] | null;
+  setCustomPlan: (plan: DayTemplate[] | null) => void;
+  /** Day of the custom plan chosen for today (otherwise it rotates). */
+  pickedDay: { date: string; index: number } | null;
+  pickDay: (index: number) => void;
+  removeWorkout: (id: string) => void;
   setOverride: (day: string, index: number, name: string | null) => void;
   active: ActiveWorkout | null;
   start: (easy?: boolean) => void;
@@ -50,7 +65,7 @@ type TrainState = {
   setHistory: (history: WorkoutLog[]) => void;
 };
 
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => localDate();
 
 function userContext() {
   const d = useOnboardingDraft.getState();
@@ -78,15 +93,30 @@ export function targetFor(
 }
 
 /** Today's planned session (before starting), with target weights. */
+/** Index of today's day in the custom plan (picked, else rotating). */
+export function customDayIndex(
+  plan: DayTemplate[],
+  historyCount: number,
+  picked: { date: string; index: number } | null,
+): number {
+  if (picked && picked.date === today() && picked.index < plan.length)
+    return picked.index;
+  return historyCount % plan.length;
+}
+
 export function planToday(
   history: WorkoutLog[],
   easy = false,
 ): { name: string; moves: ActiveMove[] } {
   const ctx = userContext();
-  const base = applyOverrides(
-    todaysDay(ctx.split, history.length, ctx.access),
-    useTrain.getState().overrides,
-  );
+  const st = useTrain.getState();
+  const custom = st.customPlan?.filter((d) => d.moves.length) ?? [];
+  const base = custom.length
+    ? custom[customDayIndex(custom, history.length, st.pickedDay)]!
+    : applyOverrides(
+        todaysDay(ctx.split, history.length, ctx.access),
+        st.overrides,
+      );
   const day = easy ? easier(base) : base;
   return {
     ...day,
@@ -99,11 +129,23 @@ export const useTrain = create<TrainState>()(
     (set, get) => ({
       history: [],
       overrides: {},
+      customPlan: null,
+      setCustomPlan: (plan) => {
+        set({ customPlan: plan && plan.length ? plan : null, pickedDay: null });
+        void pushSettings().catch(() => undefined);
+      },
+      pickedDay: null,
+      pickDay: (index) => set({ pickedDay: { date: today(), index } }),
+      removeWorkout: (id) => {
+        set({ history: get().history.filter((w) => w.id !== id) });
+        void deleteRemoteWorkout(id).catch(() => undefined);
+      },
       setOverride: (day, index, name) => {
         const cur = { ...(get().overrides[day] ?? {}) };
         if (name) cur[index] = name;
         else delete cur[index];
         set({ overrides: { ...get().overrides, [day]: cur } });
+        void pushSettings().catch(() => undefined);
       },
       active: null,
       start: (easy = false) => {
@@ -185,7 +227,7 @@ export const useTrain = create<TrainState>()(
           return null;
         }
         const log: WorkoutLog = {
-          id: `${a.date}-${a.startedAt}`,
+          id: uuid(),
           date: a.date,
           dayName: a.dayName,
           sets: a.sets,
@@ -218,16 +260,42 @@ export const useTrain = create<TrainState>()(
         history: s.history,
         active: s.active,
         overrides: s.overrides,
+        customPlan: s.customPlan,
+        pickedDay: s.pickedDay,
       }),
     },
   ),
 );
 
-/** Push workouts that were logged offline or before signing in. */
-export async function syncPendingWorkouts() {
-  const { history, markSynced } = useTrain.getState();
-  for (const w of history.filter((h) => !h.synced)) {
-    const ok = await pushWorkout(w).catch(() => false);
-    if (ok) markSynced(w.id);
+let syncing = false;
+
+/**
+ * Push workouts that were logged offline or before signing in, then bring
+ * in the ones saved from another phone. Old local ids get a real id first.
+ */
+export async function syncWorkouts() {
+  if (syncing) return;
+  syncing = true;
+  try {
+    const fixed = useTrain
+      .getState()
+      .history.map((w) =>
+        isUuid(w.id) ? w : { ...w, id: uuid(), synced: false },
+      );
+    useTrain.setState({ history: fixed });
+    for (const w of fixed.filter((h) => !h.synced)) {
+      const ok = await pushWorkout(w).catch(() => false);
+      if (ok) useTrain.getState().markSynced(w.id);
+    }
+    const remote = await pullWorkouts().catch(() => null);
+    if (remote)
+      useTrain.setState({
+        history: mergeWorkouts(useTrain.getState().history, remote),
+      });
+  } finally {
+    syncing = false;
   }
 }
+
+/** @deprecated kept for callers; does the full two-way sync. */
+export const syncPendingWorkouts = syncWorkouts;

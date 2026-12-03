@@ -22,6 +22,8 @@ export type OnboardingDraft = {
   dietNotes: string;
   hateEating: string;
   coach: CoachPersona;
+  /** The name the user gave their coach ('' = default for the style). */
+  coachName: string;
 };
 
 type OnboardingState = OnboardingDraft & {
@@ -42,7 +44,22 @@ const initialDraft: OnboardingDraft = {
   dietNotes: '',
   hateEating: '',
   coach: 'buddy',
+  coachName: '',
 };
+
+export const DEFAULT_COACH_NAME: Record<CoachPersona, string> = {
+  buddy: 'Max',
+  sergeant: 'Sarge',
+  scientist: 'Doc',
+};
+
+/** What the coach is called in the app. */
+export function coachName(d: Pick<OnboardingDraft, 'coach' | 'coachName'>) {
+  return d.coachName.trim() || DEFAULT_COACH_NAME[d.coach] || 'Max';
+}
+
+export const useCoachName = () =>
+  useOnboardingDraft((s) => coachName({ coach: s.coach, coachName: s.coachName ?? '' }));
 
 /** The user's answers; kept on the device so the plan survives restarts. */
 export const useOnboardingDraft = create<OnboardingState>()(

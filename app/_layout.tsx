@@ -21,13 +21,22 @@ import '../global.css';
 import { useSession, useSessionListener } from '@/features/auth/session';
 import { useHealth } from '@/features/health/store';
 import { initPurchases, refreshPro } from '@/features/paywall/purchases';
-import { syncPendingWorkouts } from '@/features/train/store';
+import { syncMeals } from '@/features/food/store';
+import { pullSettings } from '@/features/settings/sync';
+import { syncWorkouts } from '@/features/train/store';
 import { setScreen, startTelemetry } from '@/lib/telemetry';
 import { PALETTE, THEME_VARS, useScheme } from '@/theme/theme';
 
 export { ErrorBoundary } from '@/components/ErrorBoundary';
 
 SplashScreen.preventAutoHideAsync();
+
+/** Two-way sync of workouts, meals and settings (safe to call often). */
+function syncAll() {
+  void pullSettings().catch(() => undefined);
+  void syncWorkouts().catch(() => undefined);
+  void syncMeals().catch(() => undefined);
+}
 
 export default function RootLayout() {
   useSessionListener();
@@ -37,7 +46,7 @@ export default function RootLayout() {
   const userId = useSession((s) => s.session?.user.id ?? null);
   useEffect(() => {
     void initPurchases(userId);
-    if (userId) void syncPendingWorkouts();
+    if (userId) syncAll();
   }, [userId]);
   const scheme = useScheme();
   // Re-read Apple Health / Health Connect on launch and when the app returns.
@@ -45,6 +54,7 @@ export default function RootLayout() {
     const refresh = () => {
       void useHealth.getState().refresh();
       void refreshPro();
+      if (useSession.getState().session) syncAll();
     };
     if (useHealth.persist.hasHydrated()) refresh();
     const unsub = useHealth.persist.onFinishHydration(refresh);
