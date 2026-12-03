@@ -8,6 +8,7 @@ import {
   Bell,
   Brain,
   CalendarDays,
+  History,
   FileText,
   HeartPulse,
   LogOut,
@@ -226,6 +227,12 @@ export default function YouScreen() {
           label="Coach"
           value={`${coachName(draft)} · ${COACH[draft.coach]}`}
           onPress={() => go('/(tabs)/you/coach')}
+        />
+        <ListRow
+          Icon={History}
+          label="History"
+          value="Every day"
+          onPress={() => go('/(tabs)/you/history')}
         />
         <ListRow
           Icon={CalendarDays}

@@ -6,6 +6,7 @@ import { Card } from '@/components/Card';
 import { ExerciseDemo } from '@/components/ExerciseDemo';
 import { BarChart, LineChart, Progress } from '@/components/charts';
 import { InstallHint } from '@/components/InstallHint';
+import { CalendarDays } from '@/components/icons';
 import { Screen } from '@/components/Screen';
 import { Eyebrow } from '@/components/ui';
 import { dailyIntake } from '@/features/food/nutrition';
@@ -320,14 +321,27 @@ export default function CoachScreen() {
   return (
     <Screen scroll>
       <InstallHint />
-      <Eyebrow>
-        {now.toLocaleDateString('en-GB', {
-          weekday: 'short',
-          day: 'numeric',
-          month: 'short',
-        })}{' '}
-        · {coachLabel}, your coach
-      </Eyebrow>
+      <View className="flex-row items-center justify-between">
+        <Eyebrow>
+          {now.toLocaleDateString('en-GB', {
+            weekday: 'short',
+            day: 'numeric',
+            month: 'short',
+          })}{' '}
+          · {coachLabel}, your coach
+        </Eyebrow>
+        <Pressable
+          onPress={() => go('/(tabs)/you/history')}
+          accessibilityLabel="History"
+          hitSlop={10}
+          className="flex-row items-center"
+        >
+          <CalendarDays size={16} color={c.muted} />
+          <Text className="ml-1 font-uiSemi text-[13px] text-steel">
+            History
+          </Text>
+        </Pressable>
+      </View>
       <Text className="mt-1 font-display text-[30px] leading-[34px] text-bone">
         {line1}
       </Text>
