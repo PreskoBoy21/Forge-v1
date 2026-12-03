@@ -37,6 +37,7 @@ type FoodState = {
   checkins: CheckinRecord[];
   addMeal: (meal: Omit<Meal, 'id' | 'synced'>) => void;
   removeMeal: (id: string) => void;
+  updateMeal: (id: string, items: Meal['items']) => void;
   markSynced: (id: string) => void;
   applyCheckin: (c: CheckinRecord) => void;
 };
@@ -63,6 +64,10 @@ export const useFood = create<FoodState>()(
       },
       removeMeal: (id) =>
         set({ meals: get().meals.filter((m) => m.id !== id) }),
+      updateMeal: (id, items) =>
+        set({
+          meals: get().meals.map((m) => (m.id === id ? { ...m, items } : m)),
+        }),
       markSynced: (id) =>
         set({
           meals: get().meals.map((m) =>

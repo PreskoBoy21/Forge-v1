@@ -27,6 +27,7 @@ import {
 } from '@/components/icons';
 import { IconBadge, SectionHeader } from '@/components/ui';
 import { Screen } from '@/components/Screen';
+import { SwipeRow, editDelete } from '@/components/SwipeRow';
 import { FOODS, searchFoods, type Food } from '@/features/food/foods';
 import {
   foodToItem,
@@ -93,6 +94,8 @@ export default function SnapScreen() {
   const [message, setMessage] = useState('');
   const [query, setQuery] = useState('');
   const [adding, setAdding] = useState(false);
+  // Set while a saved meal is loaded back into the draft for editing.
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [debounced, setDebounced] = useState('');
 
   // Foods coming back from the barcode screen.
@@ -170,6 +173,16 @@ export default function SnapScreen() {
     );
 
   const save = () => {
+    if (editingId) {
+      useFood.getState().updateMeal(editingId, items);
+      setEditingId(null);
+      setItems([]);
+      setPhoto(undefined);
+      setMessage('Meal updated ✓');
+      setAdding(false);
+      setSource('manual');
+      return;
+    }
     const now = new Date();
     useFood.getState().addMeal({
       date: now.toISOString().slice(0, 10),
@@ -328,42 +341,46 @@ export default function SnapScreen() {
       {items.length > 0 ? (
         <View className="mt-4 gap-2">
           {items.map((item, index) => (
-            <View
+            <SwipeRow
               key={`${item.name}-${index}`}
-              className="flex-row items-center justify-between rounded-card bg-graphite-900 px-4 py-3"
+              className="rounded-card"
+              actions={editDelete(c, null, () =>
+                setItems((cur) => cur.filter((_, i) => i !== index)),
+              )}
             >
-              <Pressable
-                className="flex-1 pr-2"
-                onLongPress={() =>
-                  setItems((cur) => cur.filter((_, i) => i !== index))
-                }
-              >
-                <Text className="font-uiSemi text-[15px] text-bone">
-                  {item.name}
-                </Text>
-                <Text className="mt-0.5 font-ui text-[12px] text-steel">
-                  {Math.round((item.protein * item.grams) / 100)} g protein ·{' '}
-                  {Math.round((item.kcal * item.grams) / 100)} kcal
-                </Text>
-              </Pressable>
-              <View className="flex-row items-center gap-3">
-                <Pressable onPress={() => setGrams(index, -10)} hitSlop={8}>
-                  <Text className="font-display text-[22px] text-steel">−</Text>
-                </Pressable>
-                <Text
-                  className="min-w-[56px] text-right font-display text-[18px] text-bone"
-                  style={{ fontVariant: ['tabular-nums'] }}
-                >
-                  {item.grams} g
-                </Text>
-                <Pressable onPress={() => setGrams(index, 10)} hitSlop={8}>
-                  <Text className="font-display text-[22px] text-steel">+</Text>
-                </Pressable>
+              <View className="flex-row items-center justify-between bg-graphite-900 px-4 py-3">
+                <View className="flex-1 pr-2">
+                  <Text className="font-uiSemi text-[15px] text-bone">
+                    {item.name}
+                  </Text>
+                  <Text className="mt-0.5 font-ui text-[12px] text-steel">
+                    {Math.round((item.protein * item.grams) / 100)} g protein ·{' '}
+                    {Math.round((item.kcal * item.grams) / 100)} kcal
+                  </Text>
+                </View>
+                <View className="flex-row items-center gap-3">
+                  <Pressable onPress={() => setGrams(index, -10)} hitSlop={8}>
+                    <Text className="font-display text-[22px] text-steel">
+                      −
+                    </Text>
+                  </Pressable>
+                  <Text
+                    className="min-w-[56px] text-right font-display text-[18px] text-bone"
+                    style={{ fontVariant: ['tabular-nums'] }}
+                  >
+                    {item.grams} g
+                  </Text>
+                  <Pressable onPress={() => setGrams(index, 10)} hitSlop={8}>
+                    <Text className="font-display text-[22px] text-steel">
+                      +
+                    </Text>
+                  </Pressable>
+                </View>
               </View>
-            </View>
+            </SwipeRow>
           ))}
           <Text className="font-ui text-[12px] text-steel">
-            Long-press an item to remove it.
+            Swipe an item left to remove it.
           </Text>
           <Text className="mt-1 font-uiSemi text-[15px] text-bone">
             {draft.kcal} kcal · {draft.protein} g protein · {draft.carbs} g
@@ -442,11 +459,15 @@ export default function SnapScreen() {
 
       {items.length > 0 ? (
         <View className="mt-6 gap-2">
-          <Button label="Save meal" onPress={save} />
           <Button
-            label="Discard"
+            label={editingId ? 'Update meal' : 'Save meal'}
+            onPress={save}
+          />
+          <Button
+            label={editingId ? 'Cancel edit' : 'Discard'}
             variant="ghost"
             onPress={() => {
+              setEditingId(null);
               setItems([]);
               setPhoto(undefined);
               setMessage('');
@@ -464,34 +485,57 @@ export default function SnapScreen() {
               const t = sumMacros(m.items);
               const Icon = MEAL_ICON[m.type] ?? Utensils;
               return (
-                <Pressable
+                <SwipeRow
                   key={m.id}
-                  onLongPress={() => useFood.getState().removeMeal(m.id)}
-                  className={`flex-row items-center py-3 ${i ? 'border-t border-graphite-700/60' : ''}`}
+                  actions={editDelete(
+                    c,
+                    () => {
+                      setEditingId(m.id);
+                      setItems(m.items);
+                      setSource(m.source);
+                      setPhoto(undefined);
+                      setAdding(false);
+                      setMessage(
+                        `Editing ${m.type} · change it, then tap Update meal`,
+                      );
+                    },
+                    () => {
+                      if (editingId === m.id) {
+                        setEditingId(null);
+                        setItems([]);
+                      }
+                      useFood.getState().removeMeal(m.id);
+                    },
+                  )}
                 >
-                  <IconBadge Icon={Icon} color={c.warn} />
-                  <View className="ml-3 flex-1">
-                    <View className="flex-row justify-between">
-                      <Text className="font-uiSemi text-[15px] capitalize text-bone">
-                        {m.type}
-                      </Text>
-                      <Text className="font-uiSemi text-[15px] text-mint">
-                        {t.protein} g protein
+                  <View
+                    className={`flex-row items-center bg-graphite-900 py-3 ${i ? 'border-t border-graphite-700/60' : ''}`}
+                  >
+                    <IconBadge Icon={Icon} color={c.warn} />
+                    <View className="ml-3 flex-1">
+                      <View className="flex-row justify-between">
+                        <Text className="font-uiSemi text-[15px] capitalize text-bone">
+                          {m.type}
+                        </Text>
+                        <Text className="font-uiSemi text-[15px] text-mint">
+                          {t.protein} g protein
+                        </Text>
+                      </View>
+                      <Text
+                        className="mt-0.5 font-ui text-[13px] text-steel"
+                        numberOfLines={1}
+                      >
+                        {t.kcal} kcal ·{' '}
+                        {m.items.map((it) => it.name).join(', ')}
                       </Text>
                     </View>
-                    <Text
-                      className="mt-0.5 font-ui text-[13px] text-steel"
-                      numberOfLines={1}
-                    >
-                      {t.kcal} kcal · {m.items.map((it) => it.name).join(', ')}
-                    </Text>
                   </View>
-                </Pressable>
+                </SwipeRow>
               );
             })}
           </Card>
           <Text className="mt-2 font-ui text-[12px] text-steel">
-            Hold a meal to delete it.
+            Swipe a meal left to edit or delete it.
           </Text>
         </>
       ) : (
