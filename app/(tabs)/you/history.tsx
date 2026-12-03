@@ -8,10 +8,12 @@ import {
   ChevronLeft,
   ChevronRight,
   Dumbbell,
+  Undo2,
   Utensils,
   X,
 } from '@/components/icons';
 import { Screen } from '@/components/Screen';
+import { SwipeRow, editDelete } from '@/components/SwipeRow';
 import { Eyebrow } from '@/components/ui';
 import { useSession } from '@/features/auth/session';
 import { dayTotals, sumMacros, type Meal } from '@/features/food/nutrition';
@@ -142,6 +144,7 @@ export default function HistoryScreen() {
   });
 
   const meals = useFood((s) => s.meals);
+  const lastRemoved = useFood((s) => s.lastRemoved);
   const history = useTrain((s) => s.history);
   const phoneDays = useHealth((s) => s.snapshot.days);
   const targets = useTargets();
@@ -347,34 +350,39 @@ export default function HistoryScreen() {
           dayMeals.map((m) => {
             const t = sumMacros(m.items);
             return (
-              <View
+              <SwipeRow
                 key={m.id}
-                className="mt-3 border-t border-graphite-700/60 pt-3"
+                className="mt-3"
+                actions={editDelete(c, null, () =>
+                  useFood.getState().removeMeal(m.id),
+                )}
               >
-                <View className="flex-row items-baseline justify-between">
-                  <Text className="font-uiSemi text-[15px] text-bone">
-                    {MEAL_LABEL[m.type]}
-                    <Text className="font-ui text-[13px] text-steel">
-                      {'  '}
-                      {new Date(m.eatenAt).toLocaleTimeString('en-GB', {
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
+                <View className="border-t border-graphite-700/60 bg-graphite-900 pb-1 pt-3">
+                  <View className="flex-row items-baseline justify-between">
+                    <Text className="font-uiSemi text-[15px] text-bone">
+                      {MEAL_LABEL[m.type]}
+                      <Text className="font-ui text-[13px] text-steel">
+                        {'  '}
+                        {new Date(m.eatenAt).toLocaleTimeString('en-GB', {
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </Text>
                     </Text>
-                  </Text>
-                  <Text className="font-uiSemi text-[14px] text-bone">
-                    {Math.round(t.kcal)} kcal · {Math.round(t.protein)} g P
-                  </Text>
+                    <Text className="font-uiSemi text-[14px] text-bone">
+                      {Math.round(t.kcal)} kcal · {Math.round(t.protein)} g P
+                    </Text>
+                  </View>
+                  {m.items.map((i, k) => (
+                    <Text
+                      key={`${m.id}-${k}`}
+                      className="mt-0.5 font-ui text-[13px] text-steel"
+                    >
+                      {i.name} · {Math.round(i.grams)} g
+                    </Text>
+                  ))}
                 </View>
-                {m.items.map((i, k) => (
-                  <Text
-                    key={`${m.id}-${k}`}
-                    className="mt-0.5 font-ui text-[13px] text-steel"
-                  >
-                    {i.name} · {Math.round(i.grams)} g
-                  </Text>
-                ))}
-              </View>
+              </SwipeRow>
             );
           })
         ) : (
@@ -382,6 +390,21 @@ export default function HistoryScreen() {
             No meals logged this day.
           </Text>
         )}
+        {lastRemoved ? (
+          <Pressable
+            onPress={() => useFood.getState().undoRemove()}
+            className="mt-3 flex-row items-center"
+          >
+            <Undo2 size={16} color={c.accent} />
+            <Text className="ml-1.5 font-uiSemi text-[14px] text-molten">
+              Undo delete
+            </Text>
+          </Pressable>
+        ) : dayMeals.length ? (
+          <Text className="mt-2 font-ui text-[12px] text-steel">
+            Swipe a meal left to delete it.
+          </Text>
+        ) : null}
       </Card>
 
       {workouts.length ? (

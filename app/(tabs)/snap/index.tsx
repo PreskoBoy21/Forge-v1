@@ -21,7 +21,10 @@ import {
   Plus,
   ScanBarcode,
   Search,
+  Star,
   Sun,
+  Trash2,
+  Undo2,
   Utensils,
   type LucideIcon,
 } from '@/components/icons';
@@ -38,10 +41,12 @@ import {
   mealTypeFor,
   sumMacros,
   type MealItem,
+  type MealType,
 } from '@/features/food/nutrition';
 import { scanMeal, type ScanOutcome } from '@/features/food/scan';
 import { CheckinCard } from '@/features/food/CheckinCard';
-import { useFood, useToday } from '@/features/food/store';
+import { useFood, useToday, type FavoriteFood } from '@/features/food/store';
+import { localDate } from '@/lib/id';
 import { weightTrend } from '@/features/health/insights';
 import { useAnalysis } from '@/features/health/ui/useAnalysis';
 import { lastDays, shortDate } from '@/features/health/vitals';
@@ -77,6 +82,17 @@ const fromFood = (f: Food): MealItem => ({
   fat: f.fat,
 });
 
+const MEAL_TYPES: MealType[] = ['breakfast', 'lunch', 'dinner', 'snack'];
+
+const toFavorite = (i: MealItem): FavoriteFood => ({
+  name: i.name,
+  grams: i.grams,
+  kcal: i.kcal,
+  protein: i.protein,
+  carbs: i.carbs,
+  fat: i.fat,
+});
+
 const MEAL_ICON: Record<string, LucideIcon> = {
   breakfast: Coffee,
   lunch: Sun,
@@ -96,7 +112,24 @@ export default function SnapScreen() {
   const [adding, setAdding] = useState(false);
   // Set while a saved meal is loaded back into the draft for editing.
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [mealType, setMealType] = useState<MealType | null>(null);
   const [debounced, setDebounced] = useState('');
+  const [gramsEdit, setGramsEdit] = useState<{ i: number; v: string } | null>(
+    null,
+  );
+  const favorites = useFood((s) => s.favorites);
+  const lastRemoved = useFood((s) => s.lastRemoved);
+  const favKeys = useMemo(
+    () => new Set(favorites.map((f) => f.name.trim().toLowerCase())),
+    [favorites],
+  );
+  const isFav = (name: string) => favKeys.has(name.trim().toLowerCase());
+  // "Undo" for a deleted meal stays for 6 seconds.
+  useEffect(() => {
+    if (!lastRemoved) return;
+    const t = setTimeout(() => useFood.setState({ lastRemoved: null }), 6000);
+    return () => clearTimeout(t);
+  }, [lastRemoved]);
 
   // Foods coming back from the barcode screen.
   useEffect(
@@ -172,10 +205,25 @@ export default function SnapScreen() {
       ),
     );
 
+  const reset = () => {
+    setEditingId(null);
+    setMealType(null);
+    setItems([]);
+    setPhoto(undefined);
+    setGramsEdit(null);
+  };
+
   const save = () => {
     if (editingId) {
-      useFood.getState().updateMeal(editingId, items);
+      useFood
+        .getState()
+        .updateMeal(
+          editingId,
+          items,
+          mealType ? { type: mealType } : undefined,
+        );
       setEditingId(null);
+      setMealType(null);
       setItems([]);
       setPhoto(undefined);
       setMessage('Meal updated ✓');
@@ -185,12 +233,13 @@ export default function SnapScreen() {
     }
     const now = new Date();
     useFood.getState().addMeal({
-      date: now.toISOString().slice(0, 10),
+      date: localDate(now),
       eatenAt: now.toISOString(),
-      type: mealTypeFor(now.getHours()),
+      type: mealType ?? mealTypeFor(now.getHours()),
       source,
       items,
     });
+    setMealType(null);
     setItems([]);
     setPhoto(undefined);
     setMessage('Saved ✓');
@@ -284,7 +333,52 @@ export default function SnapScreen() {
               </Pressable>
             ))}
           </View>
+          {favorites.length ? (
+            <View>
+              <Text className="mb-2 mt-2 font-uiMedium text-[12px] uppercase tracking-widest text-steel">
+                Favourites
+              </Text>
+              <View className="flex-row flex-wrap gap-2">
+                {favorites.slice(0, 12).map((f) => (
+                  <Pressable
+                    key={f.name}
+                    onPress={() => {
+                      setItems((cur) => [...cur, { ...f }]);
+                      setSource('manual');
+                      setMessage('Added from favourites · adjust the grams');
+                    }}
+                    className="flex-row items-center rounded-full bg-graphite-800 px-3 py-2"
+                  >
+                    <Star size={12} color={c.warn} fill={c.warn} />
+                    <Text className="ml-1.5 font-uiMedium text-[13px] text-bone">
+                      {f.name}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+          ) : null}
         </View>
+      ) : null}
+
+      {lastRemoved ? (
+        <Pressable
+          onPress={() => useFood.getState().undoRemove()}
+          accessibilityRole="button"
+          className="mt-3 flex-row items-center justify-between rounded-card bg-graphite-800 px-4 py-3"
+        >
+          <Text className="font-ui text-[14px] text-bone">
+            {lastRemoved.type.charAt(0).toUpperCase() +
+              lastRemoved.type.slice(1)}{' '}
+            deleted
+          </Text>
+          <View className="flex-row items-center">
+            <Undo2 size={16} color={c.accent} />
+            <Text className="ml-1.5 font-uiSemi text-[14px] text-molten">
+              Undo
+            </Text>
+          </View>
+        </Pressable>
       ) : null}
 
       {message === SCAN_ERROR.limit_reached && Platform.OS === 'web' ? (
@@ -349,6 +443,24 @@ export default function SnapScreen() {
               )}
             >
               <View className="flex-row items-center justify-between bg-graphite-900 px-4 py-3">
+                <Pressable
+                  onPress={() =>
+                    useFood.getState().toggleFavorite(toFavorite(item))
+                  }
+                  accessibilityLabel={
+                    isFav(item.name)
+                      ? `Remove ${item.name} from favourites`
+                      : `Add ${item.name} to favourites`
+                  }
+                  hitSlop={8}
+                  className="mr-3"
+                >
+                  <Star
+                    size={18}
+                    color={isFav(item.name) ? c.warn : c.muted}
+                    fill={isFav(item.name) ? c.warn : 'transparent'}
+                  />
+                </Pressable>
                 <View className="flex-1 pr-2">
                   <Text className="font-uiSemi text-[15px] text-bone">
                     {item.name}
@@ -364,12 +476,58 @@ export default function SnapScreen() {
                       −
                     </Text>
                   </Pressable>
-                  <Text
-                    className="min-w-[56px] text-right font-display text-[18px] text-bone"
-                    style={{ fontVariant: ['tabular-nums'] }}
-                  >
-                    {item.grams} g
-                  </Text>
+                  {gramsEdit?.i === index ? (
+                    <TextInput
+                      value={gramsEdit.v}
+                      onChangeText={(v) =>
+                        setGramsEdit({ i: index, v: v.replace(/[^0-9]/g, '') })
+                      }
+                      onBlur={() => {
+                        const g = Number(gramsEdit.v);
+                        if (g > 0)
+                          setItems((cur) =>
+                            cur.map((it, i) =>
+                              i === index
+                                ? { ...it, grams: Math.min(5000, g) }
+                                : it,
+                            ),
+                          );
+                        setGramsEdit(null);
+                      }}
+                      onSubmitEditing={() => {
+                        const g = Number(gramsEdit.v);
+                        if (g > 0)
+                          setItems((cur) =>
+                            cur.map((it, i) =>
+                              i === index
+                                ? { ...it, grams: Math.min(5000, g) }
+                                : it,
+                            ),
+                          );
+                        setGramsEdit(null);
+                      }}
+                      keyboardType="number-pad"
+                      returnKeyType="done"
+                      autoFocus
+                      selectTextOnFocus
+                      accessibilityLabel={`Grams of ${item.name}`}
+                      className="min-w-[56px] rounded-md bg-graphite-800 px-2 text-right font-display text-[18px] text-bone"
+                    />
+                  ) : (
+                    <Pressable
+                      onPress={() =>
+                        setGramsEdit({ i: index, v: String(item.grams) })
+                      }
+                      accessibilityLabel={`Type grams for ${item.name}`}
+                    >
+                      <Text
+                        className="min-w-[56px] text-right font-display text-[18px] text-bone"
+                        style={{ fontVariant: ['tabular-nums'] }}
+                      >
+                        {item.grams} g
+                      </Text>
+                    </Pressable>
+                  )}
                   <Pressable onPress={() => setGrams(index, 10)} hitSlop={8}>
                     <Text className="font-display text-[22px] text-steel">
                       +
@@ -380,8 +538,31 @@ export default function SnapScreen() {
             </SwipeRow>
           ))}
           <Text className="font-ui text-[12px] text-steel">
-            Swipe an item left to remove it.
+            Tap the grams to type them · ★ saves a favourite · swipe left to
+            remove.
           </Text>
+          <View className="mt-1 flex-row flex-wrap gap-2">
+            {MEAL_TYPES.map((t) => {
+              const current =
+                mealType ??
+                (editingId
+                  ? (meals.find((m) => m.id === editingId)?.type ?? null)
+                  : mealTypeFor(new Date().getHours()));
+              return (
+                <Pressable
+                  key={t}
+                  onPress={() => setMealType(t)}
+                  className={`rounded-full px-3.5 py-1.5 ${current === t ? 'bg-bone' : 'bg-graphite-800'}`}
+                >
+                  <Text
+                    className={`font-uiSemi text-[13px] capitalize ${current === t ? 'text-graphite-950' : 'text-steel'}`}
+                  >
+                    {t}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
           <Text className="mt-1 font-uiSemi text-[15px] text-bone">
             {draft.kcal} kcal · {draft.protein} g protein · {draft.carbs} g
             carbs · {draft.fat} g fat
@@ -400,6 +581,28 @@ export default function SnapScreen() {
             onChangeText={setQuery}
           />
           <View className="mt-2 flex-row flex-wrap gap-2">
+            {favorites
+              .filter(
+                (f) =>
+                  !query ||
+                  f.name.toLowerCase().includes(query.trim().toLowerCase()),
+              )
+              .slice(0, 8)
+              .map((f) => (
+                <Pressable
+                  key={`fav-${f.name}`}
+                  onPress={() => {
+                    setItems((cur) => [...cur, { ...f }]);
+                    setQuery('');
+                  }}
+                  className="flex-row items-center rounded-full bg-graphite-800 px-3 py-2"
+                >
+                  <Star size={12} color={c.warn} fill={c.warn} />
+                  <Text className="ml-1.5 font-uiMedium text-[13px] text-bone">
+                    {f.name}
+                  </Text>
+                </Pressable>
+              ))}
             {(query ? searchFoods(query) : FOODS.slice(0, 8)).map((f) => (
               <Pressable
                 key={f.name}
@@ -463,13 +666,23 @@ export default function SnapScreen() {
             label={editingId ? 'Update meal' : 'Save meal'}
             onPress={save}
           />
+          {editingId ? (
+            <Button
+              label="Delete meal"
+              variant="secondary"
+              icon={Trash2}
+              onPress={() => {
+                useFood.getState().removeMeal(editingId);
+                reset();
+                setMessage('');
+              }}
+            />
+          ) : null}
           <Button
             label={editingId ? 'Cancel edit' : 'Discard'}
             variant="ghost"
             onPress={() => {
-              setEditingId(null);
-              setItems([]);
-              setPhoto(undefined);
+              reset();
               setMessage('');
             }}
           />
@@ -491,6 +704,7 @@ export default function SnapScreen() {
                     c,
                     () => {
                       setEditingId(m.id);
+                      setMealType(m.type);
                       setItems(m.items);
                       setSource(m.source);
                       setPhoto(undefined);
@@ -500,10 +714,7 @@ export default function SnapScreen() {
                       );
                     },
                     () => {
-                      if (editingId === m.id) {
-                        setEditingId(null);
-                        setItems([]);
-                      }
+                      if (editingId === m.id) reset();
                       useFood.getState().removeMeal(m.id);
                     },
                   )}
@@ -535,7 +746,8 @@ export default function SnapScreen() {
             })}
           </Card>
           <Text className="mt-2 font-ui text-[12px] text-steel">
-            Swipe a meal left to edit or delete it.
+            Swipe a meal left to edit or delete it. Every past day is in
+            History.
           </Text>
         </>
       ) : (
