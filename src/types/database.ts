@@ -349,7 +349,8 @@ export type Database = {
           actual_reps: number | null;
           actual_weight_kg: number | null;
           created_at: string;
-          exercise_id: string;
+          exercise_id: string | null;
+          exercise_name: string | null;
           id: string;
           rpe: number | null;
           set_index: number;
@@ -363,7 +364,8 @@ export type Database = {
           actual_reps?: number | null;
           actual_weight_kg?: number | null;
           created_at?: string;
-          exercise_id: string;
+          exercise_id?: string | null;
+          exercise_name?: string | null;
           id?: string;
           rpe?: number | null;
           set_index: number;
@@ -374,6 +376,14 @@ export type Database = {
           workout_id: string;
         };
         Update: Partial<Database['public']['Tables']['workout_sets']['Insert']>;
+        Relationships: Rel;
+      };
+      user_settings: {
+        Row: { user_id: string; data: Json; updated_at: string };
+        Insert: { user_id: string; data?: Json; updated_at?: string };
+        Update: Partial<
+          Database['public']['Tables']['user_settings']['Insert']
+        >;
         Relationships: Rel;
       };
       workouts: {

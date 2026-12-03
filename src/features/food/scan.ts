@@ -23,6 +23,33 @@ export type ScanOutcome =
         | 'unavailable';
     };
 
+/** Take or pick a photo and shrink it to a ~1024 px JPEG (base64). */
+export async function pickPhoto(from: 'camera' | 'library', width = 1024) {
+  if (from === 'camera') {
+    const perm = await ImagePicker.requestCameraPermissionsAsync();
+    if (!perm.granted)
+      return { ok: false as const, reason: 'no_permission' as const };
+  }
+  const opts: ImagePicker.ImagePickerOptions = {
+    mediaTypes: ['images'],
+    quality: 0.8,
+  };
+  const picked =
+    from === 'camera'
+      ? await ImagePicker.launchCameraAsync(opts)
+      : await ImagePicker.launchImageLibraryAsync(opts);
+  const asset = picked.canceled ? undefined : picked.assets[0];
+  if (!asset) return { ok: false as const, reason: 'cancelled' as const };
+  const small = await manipulateAsync(asset.uri, [{ resize: { width } }], {
+    compress: 0.7,
+    format: SaveFormat.JPEG,
+    base64: true,
+  });
+  if (!small.base64)
+    return { ok: false as const, reason: 'unavailable' as const };
+  return { ok: true as const, asset, small: { base64: small.base64 } };
+}
+
 /** Take (or pick) a photo, shrink it, and ask the scan-meal function. */
 export async function scanMeal(
   from: 'camera' | 'library',
@@ -34,31 +61,9 @@ export async function scanMeal(
   // Ask before the photo goes to the AI provider (guideline 5.1.2(i)).
   if (!aiAllowed()) return { ok: false, reason: 'needs_consent' };
 
-  if (from === 'camera') {
-    const perm = await ImagePicker.requestCameraPermissionsAsync();
-    if (!perm.granted) return { ok: false, reason: 'no_permission' };
-  }
-  const opts: ImagePicker.ImagePickerOptions = {
-    mediaTypes: ['images'],
-    quality: 0.8,
-  };
-  const picked =
-    from === 'camera'
-      ? await ImagePicker.launchCameraAsync(opts)
-      : await ImagePicker.launchImageLibraryAsync(opts);
-  const asset = picked.canceled ? undefined : picked.assets[0];
-  if (!asset) return { ok: false, reason: 'cancelled' };
-
-  const small = await manipulateAsync(
-    asset.uri,
-    [{ resize: { width: 1024 } }],
-    {
-      compress: 0.7,
-      format: SaveFormat.JPEG,
-      base64: true,
-    },
-  );
-  if (!small.base64) return { ok: false, reason: 'unavailable' };
+  const photo = await pickPhoto(from);
+  if (!photo.ok) return photo;
+  const { asset, small } = photo;
 
   const { data, error } = await supabase.functions.invoke('scan-meal', {
     body: { imageBase64: small.base64, note },

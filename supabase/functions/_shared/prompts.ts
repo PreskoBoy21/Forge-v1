@@ -11,10 +11,10 @@ export const COACH_STYLE: Record<string, string> = {
  * Health analysis prompt. The model only phrases what the deterministic
  * engine already computed — it never invents or recalculates numbers.
  */
-export function healthCoachPrompt(payload: unknown, coachStyle: string) {
+export function healthCoachPrompt(payload: unknown, coachStyle: string, coachName?: string) {
   return {
     system: `${FORGE_SYSTEM_PROMPT}
-You turn pre-computed body data into a short daily read for a gym-goer.
+You turn pre-computed body data into a short daily read for a gym-goer.${coachName ? `\nThe user calls you "${coachName}". You may refer to yourself by that name, never say you are an AI model by name.` : ''}
 Rules:
 - Use ONLY numbers present in the input. Never invent, estimate or recalculate numbers.
 - Body fat from smart scales is an estimate; talk about trends, not single readings.

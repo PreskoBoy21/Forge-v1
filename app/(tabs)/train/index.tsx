@@ -27,7 +27,7 @@ import {
   trainingSummary,
   weeklyVolume,
 } from '@/features/train/stats';
-import { planToday, useTrain } from '@/features/train/store';
+import { customDayIndex, planToday, useTrain } from '@/features/train/store';
 import { go } from '@/lib/nav';
 import { ProLock } from '@/features/paywall/ProLock';
 import { useProLocked } from '@/features/paywall/purchases';
@@ -51,10 +51,20 @@ export default function TrainScreen() {
   const { analysis } = useAnalysis();
   const easy = analysis.readiness?.training === 'easy';
   const overrides = useTrain((st) => st.overrides);
+  const customPlan = useTrain((st) => st.customPlan);
+  const pickedDay = useTrain((st) => st.pickedDay);
+  const pickDay = useTrain((st) => st.pickDay);
+  const customDays = useMemo(
+    () => (customPlan ?? []).filter((d) => d.moves.length),
+    [customPlan],
+  );
+  const dayIndex = customDays.length
+    ? customDayIndex(customDays, history.length, pickedDay)
+    : 0;
   const plan = useMemo(
     () => planToday(history, easy),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [history, easy, overrides],
+    [history, easy, overrides, customPlan, pickedDay],
   );
   const [today] = useState(() => new Date().toISOString().slice(0, 10));
   const [view, setView] = useState<View_>('strength');
@@ -125,10 +135,32 @@ export default function TrainScreen() {
             />
           </View>
         ) : null}
+        {!active && customDays.length > 1 ? (
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            className="mt-3"
+            contentContainerClassName="gap-2"
+          >
+            {customDays.map((d, i) => (
+              <Pill
+                key={`${i}-${d.name}`}
+                label={d.name || `Day ${i + 1}`}
+                active={i === dayIndex}
+                onPress={() => pickDay(i)}
+              />
+            ))}
+          </ScrollView>
+        ) : null}
+        {!plan.moves.length ? (
+          <Text className="mt-3 font-ui text-[14px] text-steel">
+            This day has no exercises yet. Tap Edit plan to add some.
+          </Text>
+        ) : null}
         <View className="mt-3">
-          {plan.moves.map((mv) => (
+          {plan.moves.map((mv, i) => (
             <Pressable
-              key={mv.name}
+              key={`${i}-${mv.name}`}
               onPress={() =>
                 go(`/(tabs)/train/howto?name=${encodeURIComponent(mv.name)}`)
               }
@@ -154,6 +186,7 @@ export default function TrainScreen() {
           <Button
             label={active ? 'Resume workout' : 'Start workout'}
             size="gym"
+            disabled={!active && !plan.moves.length}
             onPress={() => {
               if (!active) useTrain.getState().start(easy);
               go('/(tabs)/train/gym');

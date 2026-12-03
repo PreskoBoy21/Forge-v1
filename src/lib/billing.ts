@@ -1,3 +1,5 @@
+import { FLAGS } from './flags';
+
 /**
  * Forge Pro on the web: Stripe Payment Links (no card data ever touches the
  * app). Fill these in from the Stripe dashboard. Empty = paywall shows
@@ -24,5 +26,14 @@ export function checkoutUrl(
   return `${link}?${q.toString()}`;
 }
 
-/** Header the AI functions use to apply the web plan rules. */
-export const platformHeader = (os: string) => ({ 'x-forge-platform': os });
+/**
+ * Headers the AI functions use to pick the plan rules. `x-forge-paid: 1`
+ * means this build sells Pro (web, or an app build with in-app purchases),
+ * so the free/Pro limits apply. Older app builds don't send it and keep the
+ * launch rules.
+ */
+export const platformHeader = (os: string): Record<string, string> => {
+  return FLAGS.SUBSCRIPTIONS
+    ? { 'x-forge-platform': os, 'x-forge-paid': '1' }
+    : { 'x-forge-platform': os };
+};

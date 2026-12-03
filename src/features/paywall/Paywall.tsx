@@ -7,13 +7,14 @@ import { Button } from '@/components/Button';
 import { LINKS } from '@/lib/links';
 
 import { buy, restore, usePro } from './purchases';
-import { WebPaywall } from './WebPaywall';
+import { PRO_PERKS, WebPaywall } from './WebPaywall';
 
-const PERKS = [
-  'Unlimited meal photo scans',
-  'Daily AI coach read of your sleep, recovery and weight',
-  'Calories that adjust every week from your real trend',
-];
+const PERKS = PRO_PERKS;
+
+const PERIOD: Record<string, { name: string; per: string }> = {
+  ANNUAL: { name: 'Yearly', per: 'year' },
+  MONTHLY: { name: 'Monthly', per: 'month' },
+};
 
 /** Shared paywall body (onboarding + You tab). `onDone` = continue/close. */
 export function Paywall({ onDone }: { onDone: () => void }) {
@@ -76,16 +77,20 @@ function NativePaywall({ onDone }: { onDone: () => void }) {
               >
                 <View className="flex-row justify-between">
                   <Text className="font-uiSemi text-[16px] text-bone">
-                    {p.packageType === 'ANNUAL'
-                      ? 'Yearly'
-                      : p.packageType === 'MONTHLY'
-                        ? 'Monthly'
-                        : p.product.title}
+                    Forge Pro · {PERIOD[p.packageType]?.name ?? p.product.title}
                   </Text>
                   <Text className="font-uiSemi text-[16px] text-bone">
                     {p.product.priceString}
+                    {PERIOD[p.packageType]
+                      ? ` / ${PERIOD[p.packageType]!.per}`
+                      : ''}
                   </Text>
                 </View>
+                {p.packageType === 'ANNUAL' ? (
+                  <Text className="mt-1 font-ui text-[13px] text-mint">
+                    Best value · billed once a year
+                  </Text>
+                ) : null}
                 {intro && intro.price === 0 ? (
                   <Text className="mt-1 font-ui text-[13px] text-mint">
                     {intro.periodNumberOfUnits}-{intro.periodUnit.toLowerCase()}{' '}
@@ -110,15 +115,24 @@ function NativePaywall({ onDone }: { onDone: () => void }) {
             <Text className="font-ui text-[14px] text-rose">{msg}</Text>
           ) : null}
           <Text className="font-ui text-[12px] leading-[17px] text-steel">
-            Auto-renews until cancelled. Cancel any time in your App Store /
-            Google Play settings, at least 24 hours before the period ends.
+            Payment is charged to your{' '}
+            {Platform.OS === 'ios' ? 'Apple ID' : 'Google Play'} account. The
+            subscription renews automatically at the same price unless you
+            cancel at least 24 hours before the period ends. Manage or cancel it
+            any time in your{' '}
+            {Platform.OS === 'ios' ? 'App Store' : 'Google Play'} account
+            settings.
           </Text>
           <View className="flex-row justify-center gap-5">
             <Pressable
-              onPress={() => void restore().then((ok) => ok && onDone())}
+              onPress={() =>
+                void restore().then((ok) =>
+                  ok ? onDone() : setMsg('No Forge Pro purchase found.'),
+                )
+              }
             >
               <Text className="font-uiMedium text-[13px] text-steel">
-                Restore
+                Restore purchases
               </Text>
             </Pressable>
             <Pressable
@@ -139,8 +153,8 @@ function NativePaywall({ onDone }: { onDone: () => void }) {
         </View>
       ) : (
         <Text className="mt-6 font-ui text-[14px] text-steel">
-          Subscriptions open when Forge launches in the App Store and Google
-          Play. Everything else works free for now.
+          Forge Pro can’t be loaded right now. Check your connection and try
+          again. Everything on the free plan keeps working.
         </Text>
       )}
 

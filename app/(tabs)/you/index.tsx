@@ -1,6 +1,6 @@
 import * as WebBrowser from 'expo-web-browser';
 import { useMemo, useState } from 'react';
-import { Linking, Pressable, Text, View } from 'react-native';
+import { Linking, Platform, Pressable, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
@@ -8,6 +8,7 @@ import {
   Bell,
   Brain,
   CalendarDays,
+  History,
   FileText,
   HeartPulse,
   LogOut,
@@ -29,9 +30,10 @@ import { Screen } from '@/components/Screen';
 import { deleteAccount, signOut, useSession } from '@/features/auth/session';
 import { useConsent } from '@/features/consent/store';
 import { useTargets } from '@/features/food/store';
-import { usePro } from '@/features/paywall/purchases';
+import { MANAGE_URL, usePro } from '@/features/paywall/purchases';
 import { FLAGS } from '@/lib/flags';
 import {
+  coachName,
   useOnboardingDraft,
   type CoachPersona,
 } from '@/features/onboarding/draft-store';
@@ -40,7 +42,6 @@ import { useTrain } from '@/features/train/store';
 import { LINKS } from '@/lib/links';
 import { go, replaceTo } from '@/lib/nav';
 import { clearLocalData } from '@/lib/reset';
-import { supabase } from '@/lib/supabase';
 import {
   disableReminder,
   enableReminder,
@@ -128,18 +129,6 @@ export default function YouScreen() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  const cycleCoach = () => {
-    const order: CoachPersona[] = ['buddy', 'sergeant', 'scientist'];
-    const next = order[(order.indexOf(draft.coach) + 1) % order.length]!;
-    draft.update({ coach: next });
-    const uid = session?.user.id;
-    if (supabase && uid)
-      void supabase
-        .from('profiles')
-        .update({ coach_style: next })
-        .eq('id', uid);
-  };
-
   const onSignOut = async () => {
     await signOut();
     clearLocalData();
@@ -163,7 +152,7 @@ export default function YouScreen() {
   return (
     <Screen scroll>
       <Text className="font-uiMedium text-[12px] uppercase tracking-widest text-steel">
-        {COACH[draft.coach]} coach
+        {coachName(draft)} · {COACH[draft.coach]} coach
         {FLAGS.SUBSCRIPTIONS ? (isPro ? ' · Pro' : ' · Free') : ''}
       </Text>
       <Text
@@ -214,7 +203,11 @@ export default function YouScreen() {
 
       {FLAGS.SUBSCRIPTIONS ? (
         <Pressable
-          onPress={() => go('/(tabs)/you/paywall')}
+          onPress={() =>
+            isPro && Platform.OS !== 'web' && MANAGE_URL
+              ? void Linking.openURL(MANAGE_URL)
+              : go('/(tabs)/you/paywall')
+          }
           className="mt-3 rounded-card border border-molten/40 bg-graphite-900 p-4"
         >
           <Text className="font-uiSemi text-[15px] text-molten">
@@ -235,9 +228,15 @@ export default function YouScreen() {
       <Card className="py-1">
         <ListRow
           Icon={Sparkles}
-          label="Coach style"
-          value={COACH[draft.coach]}
-          onPress={cycleCoach}
+          label="Coach"
+          value={`${coachName(draft)} · ${COACH[draft.coach]}`}
+          onPress={() => go('/(tabs)/you/coach')}
+        />
+        <ListRow
+          Icon={History}
+          label="History"
+          value="Every day"
+          onPress={() => go('/(tabs)/you/history')}
         />
         <ListRow
           Icon={CalendarDays}

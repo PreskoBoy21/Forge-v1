@@ -1,14 +1,14 @@
 // Who is calling, and on which plan.
-// Web clients send `x-forge-platform: web` and get the paid-plan rules
-// (free: 3 AI scans per 7 days, no AI coach; Pro: unlimited, 30 scans/day cap).
-// Native builds (no header, or ios/android) keep the launch rules until
-// Apple/Google in-app purchases exist, so the app in review behaves as before.
+// Builds that sell Pro send `x-forge-paid: 1` (web, and app builds from 1.1
+// with in-app purchases) and get the paid-plan rules (free: 3 AI scans per
+// 7 days, no AI coach; Pro: unlimited, 30 scans/day cap). Older app builds
+// (1.0, no header) keep the launch rules, so nobody loses features mid-way.
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 
 export const CORS: Record<string, string> = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers':
-    'authorization, x-client-info, apikey, content-type, x-forge-platform',
+    'authorization, x-client-info, apikey, content-type, x-forge-platform, x-forge-paid',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 
@@ -50,7 +50,10 @@ export async function getCaller(req: Request): Promise<Caller | null> {
     supabase,
     userId: auth.user.id,
     isPro: Boolean(profile?.is_pro),
-    web: req.headers.get('x-forge-platform') === 'web',
+    // "web" = the paid-plan rules apply (name kept for the callers).
+    web:
+      req.headers.get('x-forge-platform') === 'web' ||
+      req.headers.get('x-forge-paid') === '1',
   };
 }
 

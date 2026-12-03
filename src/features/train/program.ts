@@ -241,7 +241,15 @@ export function startingWeight(
   opts: { beginner: boolean; female: boolean },
 ): number {
   const ex = findExercise(exercise);
-  if (!ex || ex.equipment === 'bodyweight') return 0;
+  if (!ex)
+    // Custom exercise (own plan / scanned): bodyweight moves start at 0,
+    // anything else at a light 20 kg the user can change in the gym.
+    return /push-?up|pull-?up|chin-?up|dip|plank|crunch|sit-?up|burpee|bodyweight/i.test(
+      exercise,
+    )
+      ? 0
+      : 20;
+  if (ex.equipment === 'bodyweight') return 0;
   const compound = ex.pattern !== 'isolation';
   let kg: number;
   switch (ex.equipment) {

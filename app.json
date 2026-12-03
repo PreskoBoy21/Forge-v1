@@ -2,7 +2,7 @@
   "expo": {
     "name": "Forge",
     "slug": "forge",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "forge",
@@ -76,15 +76,15 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Forge uses your photos to estimate the food on your plate.",
-          "cameraPermission": "Forge uses the camera to scan food barcodes and snap your meals.",
+          "photosPermission": "Forge uses the photos you pick to estimate the food on your plate or to read a training plan from a screenshot.",
+          "cameraPermission": "Forge uses the camera to scan food barcodes, snap your meals and photograph a training plan.",
           "microphonePermission": false
         }
       ],
       [
         "expo-camera",
         {
-          "cameraPermission": "Forge uses the camera to scan food barcodes and snap your meals.",
+          "cameraPermission": "Forge uses the camera to scan food barcodes, snap your meals and photograph a training plan.",
           "microphonePermission": false,
           "recordAudioAndroid": false,
           "barcodeScannerEnabled": true

@@ -11,8 +11,9 @@ import {
 } from '@/features/auth/save-onboarding';
 import { signIn, signInWithApple, signUp } from '@/features/auth/session';
 import { useOnboardingDraft } from '@/features/onboarding/draft-store';
-import { syncPendingWorkouts, useTrain } from '@/features/train/store';
-import { pullWorkouts } from '@/features/train/sync';
+import { syncMeals } from '@/features/food/store';
+import { pullSettings } from '@/features/settings/sync';
+import { syncWorkouts } from '@/features/train/store';
 import { go, replaceTo } from '@/lib/nav';
 import { useColors, useScheme } from '@/theme/theme';
 
@@ -77,10 +78,11 @@ export default function SignInScreen() {
   const afterSignIn = async () => {
     if (await restoreProfile()) {
       // Returning user: bring back their workouts and go straight in.
-      const remote = await pullWorkouts().catch(() => null);
-      if (remote?.length && useTrain.getState().history.length === 0)
-        useTrain.getState().setHistory(remote);
-      void syncPendingWorkouts();
+      await Promise.all([
+        syncWorkouts().catch(() => undefined),
+        syncMeals().catch(() => undefined),
+        pullSettings().catch(() => undefined),
+      ]);
       replaceTo('/(tabs)/today');
       return;
     }
