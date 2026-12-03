@@ -13,6 +13,8 @@ export default function YouLayout() {
       <Stack.Screen name="paywall" options={{ title: 'Forge Pro' }} />
       <Stack.Screen name="ai" options={{ title: 'AI coaching' }} />
       <Stack.Screen name="feedback" options={{ title: 'Feedback' }} />
+      <Stack.Screen name="coach" options={{ title: 'Coach' }} />
+      <Stack.Screen name="history" options={{ headerShown: false }} />
     </Stack>
   );
 }

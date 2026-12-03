@@ -21,7 +21,10 @@ import { ReadinessRing } from '@/features/health/ui/ReadinessRing';
 import { useAnalysis } from '@/features/health/ui/useAnalysis';
 import { useCoachRead } from '@/features/health/ui/useCoachRead';
 import { lastDays, shortDate } from '@/features/health/vitals';
-import { useOnboardingDraft } from '@/features/onboarding/draft-store';
+import {
+  useCoachName,
+  useOnboardingDraft,
+} from '@/features/onboarding/draft-store';
 import { CoachSheet, SheetText } from '@/features/progress/CoachSheet';
 import { clock, dayPlan, type PlanMeal } from '@/features/progress/dayPlan';
 import { useWeekly } from '@/features/progress/useWeekly';
@@ -131,6 +134,7 @@ export default function CoachScreen() {
   const ready = analysis.readiness;
   const needsCheckin = useNeedsCheckin();
   const { data: coach } = useCoachRead(analysis, goal);
+  const coachLabel = useCoachName();
   const food = useToday();
   const meals = useFood((s) => s.meals);
   const history = useTrain((st) => st.history);
@@ -278,7 +282,7 @@ export default function CoachScreen() {
     ? 'Morning check-in.'
     : ready
       ? LEVEL[ready.level]
-      : 'Your coach.';
+      : `${coachLabel} here.`;
   const line2 = restDay
     ? 'Rest and recover today.'
     : doneToday
@@ -322,7 +326,7 @@ export default function CoachScreen() {
           day: 'numeric',
           month: 'short',
         })}{' '}
-        · your coach
+        · {coachLabel}, your coach
       </Eyebrow>
       <Text className="mt-1 font-display text-[30px] leading-[34px] text-bone">
         {line1}
@@ -368,7 +372,7 @@ export default function CoachScreen() {
       {sleep.lastNight !== undefined || proteinPct !== undefined || weight ? (
         <>
           <Text className="mb-2 mt-6 font-uiSemi text-[12px] uppercase tracking-widest text-steel">
-            What the coach looked at
+            What {coachLabel} looked at
           </Text>
           <View className="flex-row gap-2">
             {sleep.lastNight !== undefined ? (

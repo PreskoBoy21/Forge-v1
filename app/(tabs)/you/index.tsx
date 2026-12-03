@@ -32,6 +32,7 @@ import { useTargets } from '@/features/food/store';
 import { usePro } from '@/features/paywall/purchases';
 import { FLAGS } from '@/lib/flags';
 import {
+  coachName,
   useOnboardingDraft,
   type CoachPersona,
 } from '@/features/onboarding/draft-store';
@@ -40,7 +41,6 @@ import { useTrain } from '@/features/train/store';
 import { LINKS } from '@/lib/links';
 import { go, replaceTo } from '@/lib/nav';
 import { clearLocalData } from '@/lib/reset';
-import { supabase } from '@/lib/supabase';
 import {
   disableReminder,
   enableReminder,
@@ -128,18 +128,6 @@ export default function YouScreen() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  const cycleCoach = () => {
-    const order: CoachPersona[] = ['buddy', 'sergeant', 'scientist'];
-    const next = order[(order.indexOf(draft.coach) + 1) % order.length]!;
-    draft.update({ coach: next });
-    const uid = session?.user.id;
-    if (supabase && uid)
-      void supabase
-        .from('profiles')
-        .update({ coach_style: next })
-        .eq('id', uid);
-  };
-
   const onSignOut = async () => {
     await signOut();
     clearLocalData();
@@ -163,7 +151,7 @@ export default function YouScreen() {
   return (
     <Screen scroll>
       <Text className="font-uiMedium text-[12px] uppercase tracking-widest text-steel">
-        {COACH[draft.coach]} coach
+        {coachName(draft)} · {COACH[draft.coach]} coach
         {FLAGS.SUBSCRIPTIONS ? (isPro ? ' · Pro' : ' · Free') : ''}
       </Text>
       <Text
@@ -235,9 +223,9 @@ export default function YouScreen() {
       <Card className="py-1">
         <ListRow
           Icon={Sparkles}
-          label="Coach style"
-          value={COACH[draft.coach]}
-          onPress={cycleCoach}
+          label="Coach"
+          value={`${coachName(draft)} · ${COACH[draft.coach]}`}
+          onPress={() => go('/(tabs)/you/coach')}
         />
         <ListRow
           Icon={CalendarDays}

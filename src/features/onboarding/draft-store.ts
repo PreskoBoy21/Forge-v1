@@ -59,7 +59,9 @@ export function coachName(d: Pick<OnboardingDraft, 'coach' | 'coachName'>) {
 }
 
 export const useCoachName = () =>
-  useOnboardingDraft((s) => coachName({ coach: s.coach, coachName: s.coachName ?? '' }));
+  useOnboardingDraft((s) =>
+    coachName({ coach: s.coach, coachName: s.coachName ?? '' }),
+  );
 
 /** The user's answers; kept on the device so the plan survives restarts. */
 export const useOnboardingDraft = create<OnboardingState>()(

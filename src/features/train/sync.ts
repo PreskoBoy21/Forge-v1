@@ -136,8 +136,7 @@ export function mergeWorkouts(
 ): WorkoutLog[] {
   const byId = new Map<string, WorkoutLog>();
   for (const w of remote) byId.set(w.id, w);
-  for (const w of local)
-    if (!byId.has(w.id) || !w.synced) byId.set(w.id, w);
+  for (const w of local) if (!byId.has(w.id) || !w.synced) byId.set(w.id, w);
   return [...byId.values()].sort((a, b) =>
     a.date < b.date ? 1 : a.date > b.date ? -1 : b.id.localeCompare(a.id),
   );
