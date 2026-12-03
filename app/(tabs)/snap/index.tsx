@@ -1,13 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
-import {
-  Image,
-  Pressable,
-  Text,
-  TextInput,
-  View,
-  Platform,
-} from 'react-native';
+import { Image, Pressable, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
@@ -50,6 +43,7 @@ import { localDate } from '@/lib/id';
 import { weightTrend } from '@/features/health/insights';
 import { useAnalysis } from '@/features/health/ui/useAnalysis';
 import { lastDays, shortDate } from '@/features/health/vitals';
+import { FLAGS } from '@/lib/flags';
 import { go } from '@/lib/nav';
 import { track } from '@/lib/telemetry';
 import { SourcesLink } from '@/features/sources/SourcesLink';
@@ -62,10 +56,9 @@ const SCAN_ERROR: Record<Exclude<ScanOutcome, { ok: true }>['reason'], string> =
       'Camera access is off. Allow it in Settings, or add foods below.',
     signed_out: 'Log in to use photo scan. You can still add foods below.',
     not_food: 'That doesn’t look like food. Try again or add foods below.',
-    limit_reached:
-      Platform.OS === 'web'
-        ? 'You’ve used this week’s 3 free photo scans. Go Pro for unlimited, or add foods below.'
-        : 'You’ve used today’s 10 photo scans. More tomorrow. Add foods below for now.',
+    limit_reached: FLAGS.SUBSCRIPTIONS
+      ? 'You’ve used this week’s 3 free photo scans. Go Pro for unlimited, or add foods below.'
+      : 'You’ve used today’s 10 photo scans. More tomorrow. Add foods below for now.',
     needs_consent:
       'Photo scan uses AI coaching. Turn it on in You → AI coaching, or add foods below.',
     ai_off:
@@ -183,7 +176,7 @@ export default function SnapScreen() {
         setSource('scan');
         setMessage(
           r.scansLeft !== null
-            ? `Estimate · check the grams · ${r.scansLeft} free scans left ${Platform.OS === 'web' ? 'this week' : 'today'}`
+            ? `Estimate · check the grams · ${r.scansLeft} free scans left ${FLAGS.SUBSCRIPTIONS ? 'this week' : 'today'}`
             : 'Estimate · check the grams',
         );
       } else {
@@ -381,7 +374,7 @@ export default function SnapScreen() {
         </Pressable>
       ) : null}
 
-      {message === SCAN_ERROR.limit_reached && Platform.OS === 'web' ? (
+      {message === SCAN_ERROR.limit_reached && FLAGS.SUBSCRIPTIONS ? (
         <Pressable
           onPress={() => go('/(tabs)/you/paywall')}
           accessibilityRole="button"

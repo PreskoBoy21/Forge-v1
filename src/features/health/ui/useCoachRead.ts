@@ -7,7 +7,10 @@ import { useMemo } from 'react';
 
 import { useFood, useTargets } from '@/features/food/store';
 import { nutritionSummary } from '@/features/food/nutrition';
-import { useOnboardingDraft } from '@/features/onboarding/draft-store';
+import {
+  useCoachName,
+  useOnboardingDraft,
+} from '@/features/onboarding/draft-store';
 import { trainingSummary } from '@/features/train/stats';
 import { useTrain } from '@/features/train/store';
 import { useSession } from '@/features/auth/session';
@@ -61,8 +64,9 @@ export function useCoachRead(analysis: Analysis, goal: Goal) {
 
   // Web free plan: the AI coach is Pro, so don't call it at all.
   const proLocked = useProLocked();
+  const coachLabel = useCoachName();
   const query = useQuery({
-    queryKey: ['coach-read', payload, coachStyle],
+    queryKey: ['coach-read', payload, coachStyle, coachLabel],
     enabled: Boolean(supabase) && signedIn && aiOn && hasAnything && !proLocked,
     staleTime: 1000 * 60 * 60 * 6,
     gcTime: 1000 * 60 * 60 * 24,
@@ -71,7 +75,10 @@ export function useCoachRead(analysis: Analysis, goal: Goal) {
       if (!supabase) return null;
       const { data, error } = await supabase.functions.invoke<CoachRead>(
         'analyze-health',
-        { body: { payload, coachStyle }, headers: platformHeader(Platform.OS) },
+        {
+          body: { payload, coachStyle, coachName: coachLabel },
+          headers: platformHeader(Platform.OS),
+        },
       );
       if (error || !data || !('headline' in data)) return null;
       return data;
