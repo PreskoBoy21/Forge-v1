@@ -30,3 +30,25 @@
 **Targets:** food reels IG avg ≥ 1,000 at 48 h · North Star ≥ +10 · first 5 waitlist sign-ups · ≥ 6 saves+shares per 1k on the 18:00 reels.
 **Mix:** 14 reels = 12 value (food/fat loss, 1–2 contrast training) + 2 '1-in-5' CTA reels (12-02 18:00, 12-04 20:30 or 12-05 18:00). No real app recordings in media/app/ yet → CTA line only.
 **Waiting on Presko:** both bios → early/?src=ig and ?src=tt; real iOS screen recordings into media/app/; Stripe founder offer (not mentioned until confirmed).
+
+## Week of 2026-12-07 — NEW PLAN week 3 (Chief Marketing Agent, Mon 2026-12-07)
+**Last week (14 posts 11-30..12-06, all food/fat-loss reels; IG at 13 h–7 d old):**
+| slot / format | IG views (each) | IG avg | IG median | TT avg | IG saves+shares per 1k |
+|---|---|---|---|---|---|
+| 18:00 food (food.html ×5, week.html ×1, yogurt CTA) | 1,401 · 1,312 · 136 · 626 · 1,500 · 1,439 · 1,699 (13 h) | 1,159 | 1,401 | 637 | 1.5 |
+| 20:30 food (food.html ×6, oil) | 278 · 1,045 · 1,308 · 1,305 · 1,635 · 1,496 · 437 (13 h) | 1,072 | 1,305 | 628 | 2.7 |
+- Totals: IG 15,617 views (avg 1,116; week before 667 → +67%), TikTok 8,857 (avg 633, flat). Saves+shares 2.0 per 1k IG views (target 6 — missed).
+- Best: rice vs potatoes 1,699 IG at only 13 h (fastest day-1 open ever, 47.5% skip); 150 g protein CTA reel 1,635 (11 saves = most saved); beers vs pizza 1,500. Worst: yogurt bowl CTA 136 (69% skip, 'Same X. N apart' opener), oil pour 278.
+- **North Star (new followers/week): +4** — IG 18 → 20 (+2), TikTok 39 → 41 (+2). Week before +3. TT profile views 0 all week.
+- **Waitlist sign-ups by source: 0** (table still empty after 13 days; no early-ig / early-tt rows). Bio link clicks not exposed by Metricool.
+- **Format verdicts (≥ 6 posts AND ≥ 10 days):**
+  - food.html / week.html food & fat-loss reels (since 11-24, 20 posts): **KEEP** — IG avg ~1.1k vs 167–360 for everything else in the v2 era; named-food question hooks hold at ~43–50% 3-s skip. Weak spot = saves (2.0/1k).
+  - diff.html / solo.html training reels (11-24..11-29, 7 posts): **KILL as a regular slot** — IG median ~165 (5 of 7 at 151–207); only 'X vs Y, not the same' contrast (RDL vs deadlift 1,278) travelled → max 1×/week, only with a genuinely new contrast.
+  - 'Same X. N kcal apart' opener: KILL (oil 278, yogurt bowl 136). Named-food question opener: KEEP.
+- **Last week's test (20:30 = 2nd food reel instead of training): KEEP.** 20:30 food median 1,305 IG vs training ~180 (bar ≥ 360); 2.7 saves+shares/1k (bar ≥ 3 → just under).
+- **Dec 8 decision (1 vs 2 reels/day):** the 20:30 food reels earned the same IG views as 18:00 (median 1,305 vs 1,401; TT identical ~630) and didn't cannibalise 18:00 → the data justifies a 2nd reel. Keeping **18:00 + 20:30 this week, food/fat-loss only, quality gate ≥ 14/20 per slot; 20:30 is skipped on any day it can't clear the gate.** Caveat for Presko: views doubled but follows only went +3 → +4, so the bottleneck is conversion, not volume — he can switch to 1/day any time.
+**This week's ONE test (ICE): 'follow-tease' ending on value reels** — the last spoken line names the next reel's topic ("Tomorrow: Christmas cookies. Follow so you don't miss it.") and the next run delivers it. Impact 7 × Confidence 6 × Ease 8 = 336 (beat 'save-list ending' 6×6×9 = 324, already the standing content change; 'pinned first comment with the list' 5×4×7 = 140, unclear vs no-reply rule).
+- Hypothesis: North Star ≥ +10 this week (vs +4) and TT profile views > 0, with no rise in 3-s skip on the teased reels. Every tease is written into days/queue/ the same day so the next run delivers it. Judge Mon 12-14.
+**Targets:** North Star ≥ +10 · IG food reels avg ≥ 1,100 · saves+shares ≥ 4 per 1k IG views · first waitlist sign-up.
+**Mix:** up to 14 food/fat-loss reels; every 5th = '1-in-5' CTA reel (12-07 18:00, then ~12-09 20:30, ~12-12 18:00); every 2nd reel ends on a save-worthy list said out loud; December triggers (Christmas cookies, party food) where numbers are USDA-checkable.
+**Waiting on Presko (2nd week):** IG + TT bios → early/?src=ig / ?src=tt (tagged IG web visitors still land on /app); real iOS screen recordings in media/app/; Stripe founder offer.
