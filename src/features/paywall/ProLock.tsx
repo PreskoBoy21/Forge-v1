@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { Lock } from '@/components/icons';
@@ -10,10 +11,13 @@ export function ProLock({
   title,
   body,
   where,
+  preview,
 }: {
   title: string;
   body: string;
   where: string;
+  /** The user's own data, shown faded behind the lock. */
+  preview?: ReactNode;
 }) {
   const c = useColors();
   return (
@@ -24,8 +28,19 @@ export function ProLock({
         track('screen', { path: `upsell_${where}` });
         go('/(tabs)/you/paywall');
       }}
-      className="rounded-card border border-molten/40 bg-graphite-900 p-4 active:opacity-80"
+      className="overflow-hidden rounded-card border border-molten/40 bg-graphite-900 p-4 active:opacity-80"
     >
+      {preview ? (
+        <View
+          pointerEvents="none"
+          importantForAccessibility="no-hide-descendants"
+          accessibilityElementsHidden
+          className="mb-3 items-center"
+          style={{ opacity: 0.22 }}
+        >
+          {preview}
+        </View>
+      ) : null}
       <View className="flex-row items-center">
         <View className="h-9 w-9 items-center justify-center rounded-full bg-molten/15">
           <Lock size={17} color={c.accent} />

@@ -12,10 +12,10 @@ export default function OnboardingPaywallScreen() {
   return (
     <Screen scroll>
       <Text className="font-display text-[34px] uppercase tracking-wide text-bone">
-        Choose your plan
+        Your plan is ready
       </Text>
       <Text className="mt-2 font-ui text-[16px] text-steel">
-        Your training plan is ready. Pick how much coaching you want.
+        Pick how much coaching you want. You can change it any time.
       </Text>
       <Paywall
         onDone={() => {

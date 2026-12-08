@@ -30,7 +30,9 @@ import { Screen } from '@/components/Screen';
 import { deleteAccount, signOut, useSession } from '@/features/auth/session';
 import { useConsent } from '@/features/consent/store';
 import { useTargets } from '@/features/food/store';
+import { yearlyDeal } from '@/features/paywall/pricing';
 import { MANAGE_URL, usePro } from '@/features/paywall/purchases';
+import { BILLING } from '@/lib/billing';
 import { FLAGS } from '@/lib/flags';
 import {
   coachName,
@@ -114,6 +116,13 @@ export default function YouScreen() {
   };
   const session = useSession((s) => s.session);
   const isPro = usePro((s) => s.isPro);
+  const offering = usePro((s) => s.offering);
+  const fromPrice =
+    Platform.OS === 'web'
+      ? BILLING.prices.yearlyPerMonth
+      : yearlyDeal(
+          offering?.availablePackages.find((p) => p.packageType === 'ANNUAL'),
+        )?.perMonth;
   const draft = useOnboardingDraft();
   const targets = useTargets();
   const history = useTrain((s) => s.history);
@@ -208,15 +217,22 @@ export default function YouScreen() {
               ? void Linking.openURL(MANAGE_URL)
               : go('/(tabs)/you/paywall')
           }
-          className="mt-3 rounded-card border border-molten/40 bg-graphite-900 p-4"
+          className={`mt-3 rounded-card bg-graphite-900 p-4 ${isPro ? 'border border-molten/40' : 'border-2 border-molten'}`}
         >
-          <Text className="font-uiSemi text-[15px] text-molten">
-            {isPro ? 'Forge Pro · active' : 'Upgrade to Forge Pro'}
-          </Text>
+          <View className="flex-row items-center justify-between">
+            <Text className="font-uiSemi text-[15px] text-molten">
+              {isPro ? 'Forge Pro · active' : 'Upgrade to Forge Pro'}
+            </Text>
+            {!isPro && fromPrice ? (
+              <Text className="font-uiSemi text-[13px] text-bone">
+                from {fromPrice} / mo
+              </Text>
+            ) : null}
+          </View>
           <Text className="mt-1 font-ui text-[13px] text-steel">
             {isPro
               ? 'Manage your subscription'
-              : 'Unlimited AI scans · daily AI coach · Weekly Verdict'}
+              : 'Daily AI coach · 30 photo scans a day · Weekly Verdict'}
           </Text>
         </Pressable>
       ) : null}

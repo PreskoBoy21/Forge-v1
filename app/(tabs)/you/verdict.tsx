@@ -38,6 +38,19 @@ export default function VerdictScreen() {
           Every week Forge looks at your training, sleep, food and weight and
           gives you one clear change, with the reason.
         </Text>
+        <Card className="mt-5">
+          <Text className="font-uiMedium text-[12px] uppercase tracking-widest text-steel">
+            Built from your last 7 days
+          </Text>
+          <Text className="mt-2 font-ui text-[15px] text-bone">
+            {stats.workouts}/{stats.planned} workouts · {stats.prs} new PRs
+            {stats.sleep !== undefined ? ` · ${stats.sleep} h sleep` : ''}
+          </Text>
+          <View className="mt-3 h-11 rounded-md bg-graphite-700" />
+          <Text className="mt-2 font-ui text-[13px] text-steel">
+            Your call for next week is waiting behind Pro.
+          </Text>
+        </Card>
         <Paywall onDone={goBack} />
       </Screen>
     );

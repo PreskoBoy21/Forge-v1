@@ -20,7 +20,11 @@ import { supabase } from '@/lib/supabase';
 export const ENTITLEMENT = 'pro';
 
 export type PurchasesPackage = Pick<RCPackage, 'identifier' | 'packageType'> & {
-  product: Pick<RCPackage['product'], 'title' | 'priceString'> & {
+  product: Pick<
+    RCPackage['product'],
+    'title' | 'priceString' | 'price' | 'currencyCode'
+  > & {
+    pricePerMonthString?: string | null;
     introPrice?: {
       price: number;
       priceString: string;

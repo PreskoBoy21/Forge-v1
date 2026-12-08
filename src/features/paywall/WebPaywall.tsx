@@ -15,21 +15,21 @@ import { refreshPro, usePro } from './purchases';
 /** What Pro unlocks (also used by upsell cards). */
 export const PRO_PERKS = [
   'Your AI coach: today’s plan, meal times and the “why” behind every tip',
-  'Unlimited meal photo scans',
+  '30 meal photo scans a day',
   'Full history: 30-day sleep, strength and volume graphs',
   'Weekly muscle map + Weekly Verdict',
 ];
 
 /** What the free plan keeps. */
-const FREE_YES = [
+export const FREE_YES = [
   'Today’s workout with exact weights',
   'Exercise animations',
   'Daily check-in + last 7 nights of sleep',
   'Food log by barcode and search',
 ];
-const FREE_NO = [
+export const FREE_NO = [
   'AI coach day plan and “why” explanations',
-  'Unlimited photo scans (Free: 3 a week)',
+  '30 photo scans a day (Free: 3 a week)',
   '30-day history and progress graphs',
   'Weekly muscle map and Weekly Verdict',
 ];
@@ -39,7 +39,7 @@ const open = (url: string) => {
   else void Linking.openURL(url);
 };
 
-function Line({ ok, text }: { ok: boolean; text: string }) {
+export function Line({ ok, text }: { ok: boolean; text: string }) {
   const c = useColors();
   return (
     <View className="flex-row items-start py-1">
