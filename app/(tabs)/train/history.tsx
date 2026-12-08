@@ -3,6 +3,8 @@ import { Text, View } from 'react-native';
 
 import { Card } from '@/components/Card';
 import { Screen } from '@/components/Screen';
+import { ProLock } from '@/features/paywall/ProLock';
+import { useProLocked } from '@/features/paywall/purchases';
 import { type WorkoutLog } from '@/features/train/program';
 import { useTrain } from '@/features/train/store';
 
@@ -28,6 +30,7 @@ function summary(w: WorkoutLog, older: WorkoutLog[]) {
 
 export default function HistoryScreen() {
   const history = useTrain((s) => s.history);
+  const locked = useProLocked();
   const rows = useMemo(
     () => history.map((w, i) => ({ w, ...summary(w, history.slice(i + 1)) })),
     [history],
@@ -42,6 +45,19 @@ export default function HistoryScreen() {
         <Text className="mt-4 font-ui text-[17px] text-steel">
           No workouts yet. Your first session shows up here.
         </Text>
+      ) : null}
+      {locked && rows.length ? (
+        <View className="mt-5">
+          <ProLock
+            where="after_workout"
+            title={
+              rows[0]!.pr
+                ? 'New PR. See your strength climb on a graph'
+                : `${rows.length} workout${rows.length === 1 ? '' : 's'} logged. See your strength climb`
+            }
+            body="Estimated max per lift, weekly volume and every session on a calendar."
+          />
+        </View>
       ) : null}
       <View className="mt-6 gap-3 pb-6">
         {rows.map(({ w, detail, pr }) => (

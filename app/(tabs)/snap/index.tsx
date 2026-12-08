@@ -57,7 +57,7 @@ const SCAN_ERROR: Record<Exclude<ScanOutcome, { ok: true }>['reason'], string> =
     signed_out: 'Log in to use photo scan. You can still add foods below.',
     not_food: 'That doesn’t look like food. Try again or add foods below.',
     limit_reached: FLAGS.SUBSCRIPTIONS
-      ? 'You’ve used this week’s 3 free photo scans. Go Pro for unlimited, or add foods below.'
+      ? 'You’ve used this week’s 3 free photo scans. Go Pro for 30 scans a day, or add foods below.'
       : 'You’ve used today’s 10 photo scans. More tomorrow. Add foods below for now.',
     needs_consent:
       'Photo scan uses AI coaching. Turn it on in You → AI coaching, or add foods below.',
@@ -384,7 +384,7 @@ export default function SnapScreen() {
             You’ve used this week’s 3 free photo scans.
           </Text>
           <Text className="mt-1 font-uiSemi text-[15px] text-molten">
-            Go Pro for unlimited scans →
+            Go Pro for 30 scans a day →
           </Text>
         </Pressable>
       ) : message === SCAN_ERROR.needs_consent ? (

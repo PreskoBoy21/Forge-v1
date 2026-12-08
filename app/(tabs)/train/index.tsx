@@ -29,7 +29,7 @@ import {
 } from '@/features/train/stats';
 import { customDayIndex, planToday, useTrain } from '@/features/train/store';
 import { go } from '@/lib/nav';
-import { ProLock } from '@/features/paywall/ProLock';
+import { ProLock, ProTag } from '@/features/paywall/ProLock';
 import { useProLocked } from '@/features/paywall/purchases';
 import { useColors } from '@/theme/theme';
 
@@ -199,14 +199,22 @@ export default function TrainScreen() {
       </Card>
 
       {/* this week's muscles */}
-      <Text className="mb-3 mt-8 font-display text-[19px] uppercase tracking-wide text-bone">
-        This week
-      </Text>
+      <View className="mb-3 mt-8 flex-row items-center">
+        <Text className="font-display text-[19px] uppercase tracking-wide text-bone">
+          This week
+        </Text>
+        {locked ? <ProTag /> : null}
+      </View>
       {locked ? (
         <ProLock
           where="week_map"
           title="Your weekly muscle map"
-          body="See which muscles you trained this week, and which ones you’re skipping."
+          body={
+            history.length
+              ? 'Your map is already built from this week’s sets. See which muscles you’re skipping.'
+              : 'See which muscles you trained this week, and which ones you’re skipping.'
+          }
+          preview={<BodyMap sets={week} scale={0.4} />}
         />
       ) : (
         <Card>
@@ -222,9 +230,12 @@ export default function TrainScreen() {
       )}
 
       {/* progress: one graph at a time */}
-      <Text className="mb-3 mt-8 font-display text-[19px] uppercase tracking-wide text-bone">
-        Progress
-      </Text>
+      <View className="mb-3 mt-8 flex-row items-center">
+        <Text className="font-display text-[19px] uppercase tracking-wide text-bone">
+          Progress
+        </Text>
+        {locked ? <ProTag /> : null}
+      </View>
       {locked ? (
         <ProLock
           where="progress"
