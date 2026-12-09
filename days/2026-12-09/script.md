@@ -1,0 +1,23 @@
+# 2026-12-09 scripts (Wed). Queue: days/queue/2026-12-09.md (Christmas dinner plate, promised in 12-08 20:30 tease) → delivered at 18:00.
+Ratio: last 1-in-5 CTA = 12-07 18:00 → 12-09 20:30 = CTA reel (no media/app/ recordings → CTA line only). Week test (follow-tease): 18:00 teases 12-10 18:00 office party plate (queued). Wed = food comparison.
+
+## 18:00 MAIN — FAT LOSS TRAPS #09: Christmas dinner on a cut? (food.html, new turkey / stuffing / sausage / sprout / gravy / butter icons)
+P1: keep Christmas dinner, build the plate · relief, no food shaming · 33.95 s.
+P2 hooks: (1 visual) two full Christmas plates, 1,242 vs 826 (2 contrarian) "Christmas dinner isn't the problem. The plate is." (3 problem) **"Christmas dinner on a cut?" ← chosen** (queued hook, named-food question).
+P3 voice: Christmas dinner on a cut? · You can keep everything. · Plate one. The usual. · 100 grams of turkey. · 250 grams of roast potatoes. · Stuffing. Two sausages. · Buttered sprouts and gravy. · 1,242 calories. · Plate two. Same foods. · Double the turkey. · Fewer roast potatoes. Less stuffing. · One sausage. More sprouts. · 826 calories. · 416 less. And more protein. · Nothing banned. Just a better-built plate. · Save this for Christmas Day. · Tomorrow: the office party plate. Follow so you don't miss it.
+Numbers (/100 g; USDA SR unless noted): turkey breast meat roasted 147 kcal / 30.1 g P · roast potatoes in oil 149 / 2.9 (UK CoFID — no clean USDA roast-potato entry) · bread stuffing dry mix prepared 177 / 3.2 · pork sausage fresh cooked 325 / 18.5 · Brussels sprouts boiled 36 / 2.6 · butter 717 · turkey gravy canned ~50 / 2.6.
+Plate 1: turkey 100 g 147 + potatoes 250 g 373 + stuffing 150 g 266 + 2 sausages 100 g 325 + sprouts 80 g 29 + butter 10 g 72 + gravy 60 g 30 = 1,242 (~64 g P).
+Plate 2: turkey 200 g 294 + potatoes 120 g 179 + stuffing 60 g 106 + 1 sausage 50 g 163 + sprouts 150 g 54 (no butter) + gravy 60 g 30 = 826 (~80 g P). −416.
+P4: music 116 bpm, pops per item, thud 1,242, whoosh plate 2 / nothing banned / tease, ding 826 / protein / save, hit −416; −14.4 LUFS.
+P5: hook 8/10 · share: "send to whoever cooks Christmas dinner" · app: N/A (value reel). Week test: follow-tease ending.
+Scorecard: Simple 2 · Unexpected 1 · Concrete 2 · Credible 2 · Emotional 2 · Story 2 · Social 2 · Trigger 2 · Practical 2 · Public 2 = **19/20** ✓
+
+## 20:30 SECOND — PROTEIN CHECK #04 (1-in-5 CTA): Eating clean and still hungry? (food.html, new hummus icon)
+P1: two "clean" days, same calories, 47 g vs 143 g protein · recognition → relief · 37.15 s.
+P2 hooks: (1 visual) two full days of food, counters 1,583 / 1,596 (2 contrarian) "Clean eating isn't enough." (3 problem) **"Eating clean and still hungry?" ← chosen** (Alex's exact pain, BRAND_BOOK §1; avoids the killed 'Same X. N apart' opener).
+P3 voice: Eating clean and still hungry? · Look at your protein. · Day one. Oats, banana and honey. · Hummus and avocado toast. · Almonds and strawberries. · Pasta with olive oil. · 1,583 calories. 47 grams of protein. · Day two. Eggs and toast. · Chicken, rice and broccoli. · Greek yogurt and berries. · Salmon, potatoes and green beans. · 1,596 calories. 143 grams of protein. · Same calories. Three times the protein. · Protein keeps you full for longer. · And it helps you keep your muscle on a cut. · Save this day for your next food shop. · Want this done for you daily? Early access in bio.
+Numbers (USDA SR /100 g): oats 379 / 13.2 → 70 g 265 / 9.2 · banana 89 → 118 g 105 / 1.3 · honey 304 → 21 g 64 · wholewheat bread 252 / 12.4 → 64 g 161 / 7.9, 32 g 81 / 4.0 · hummus 166 / 7.9 → 60 g 100 / 4.7 · avocado 160 / 2.0 → 70 g 112 / 1.4 · almonds 579 / 21.2 → 30 g 174 / 6.4 · strawberries 32 / 0.7 → 150 g 48, 100 g 32 · dry pasta 371 / 13.0 → 100 g 371 / 13 · marinara 125 g 64 / 1.8 · olive oil 884 → 13.5 g 119 · boiled egg 155 / 12.6 → 150 g 233 / 18.9 · roast chicken breast 165 / 31 → 150 g 248 / 46.5 · white rice cooked 130 / 2.7 → 200 g 260 / 5.4 · broccoli boiled 35 / 2.4 · 0% Greek yogurt 59 / 10.2 → 250 g 148 / 25.5 · salmon farmed cooked 206 / 22.1 → 150 g 309 / 33.2 · boiled potatoes 86 / 1.7 → 250 g 215 / 4.3 · green beans boiled 35 / 1.9.
+Day 1 = 434 + 373 + 222 + 554 = 1,583 (~47 g P). Day 2 = 314 + 543 + 180 + 559 = 1,596 (~143 g P).
+P4: pops per meal, thud 1,583, buzz 47 g, ding 1,596 / 143 g / save, hit 3×, whoosh day 2 / muscle / CTA; −14.3 LUFS.
+P5: hook 8/10 · share: "send to the friend who's always hungry on a diet" · app: CTA line only ('Want this done for you daily? Early access in bio.'), no app screens (none in media/app/).
+Scorecard: Simple 2 · Unexpected 1 · Concrete 2 · Credible 2 · Emotional 2 · Story 1 · Social 1 · Trigger 1 · Practical 2 · Public 2 = **16/20** ✓

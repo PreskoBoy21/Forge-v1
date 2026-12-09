@@ -1,0 +1,366 @@
+{
+ "series": "PROTEIN CHECK",
+ "ep": "04",
+ "hook": "Eating clean and<br>still <span class='o'>hungry?</span>",
+ "css": "#hook{top:200px;font-size:100px}.lab{top:470px;font-size:58px}#div{top:470px;height:800px}.kc{top:1085px;font-size:116px}#cap{top:1285px;left:64px;right:140px;font-size:70px}svg>rect{fill:#0a0a0a}.lab small{font-size:24px;letter-spacing:.1em}body::after{content:'USDA /100 g: oats 379 kcal \u00b7 dry pasta 371 \u00b7 hummus 166 \u00b7 avocado 160 \u00b7 almonds 579 \u00b7 olive oil 884 \u00b7 boiled eggs 155 \u00b7 roast chicken breast 165 \u00b7 cooked rice 130 \u00b7 0% Greek yogurt 59 \u00b7 cooked salmon 206';position:absolute;left:0;right:80px;top:1450px;text-align:center;font-family:I;font-weight:600;font-size:19px;letter-spacing:.02em;color:#777;z-index:3;padding:0 40px}",
+ "panel": [
+  440,
+  840
+ ],
+ "endAt": 35.9,
+ "end": 37.15,
+ "endLine": "Save this day \ud83d\udccc",
+ "L": {
+  "label": "Day 1<small>CLEAN \u00b7 LOW PROTEIN</small>",
+  "col": "#FF6A1A",
+  "items": [
+   {
+    "t": 3.55,
+    "kind": "oats",
+    "x": 130,
+    "y": 710,
+    "s": 0.75,
+    "kcal": 265
+   },
+   {
+    "t": 3.7,
+    "kind": "banana",
+    "x": 290,
+    "y": 705,
+    "s": 0.6,
+    "kcal": 105
+   },
+   {
+    "t": 3.85,
+    "kind": "honey",
+    "x": 430,
+    "y": 700,
+    "s": 0.5,
+    "kcal": 64
+   },
+   {
+    "t": 5.17,
+    "kind": "bread",
+    "x": 120,
+    "y": 835,
+    "s": 0.6,
+    "kcal": 161
+   },
+   {
+    "t": 5.3,
+    "kind": "hummus",
+    "x": 270,
+    "y": 845,
+    "s": 0.7,
+    "kcal": 100
+   },
+   {
+    "t": 5.45,
+    "kind": "avocado",
+    "x": 420,
+    "y": 830,
+    "s": 0.55,
+    "kcal": 112
+   },
+   {
+    "t": 6.77,
+    "kind": "nuts",
+    "x": 140,
+    "y": 945,
+    "s": 0.65,
+    "kcal": 174
+   },
+   {
+    "t": 6.9,
+    "kind": "straw",
+    "x": 260,
+    "y": 950,
+    "s": 1.3,
+    "kcal": 16
+   },
+   {
+    "t": 6.98,
+    "kind": "straw",
+    "x": 310,
+    "y": 950,
+    "s": 1.3,
+    "kcal": 16
+   },
+   {
+    "t": 7.06,
+    "kind": "straw",
+    "x": 360,
+    "y": 950,
+    "s": 1.3,
+    "kcal": 16
+   },
+   {
+    "t": 8.22,
+    "kind": "pasta",
+    "x": 170,
+    "y": 1030,
+    "s": 0.6,
+    "kcal": 371
+   },
+   {
+    "t": 8.35,
+    "kind": "sauce",
+    "x": 330,
+    "y": 1015,
+    "s": 0.45,
+    "kcal": 64
+   },
+   {
+    "t": 8.48,
+    "kind": "oil",
+    "x": 440,
+    "y": 1010,
+    "s": 0.45,
+    "kcal": 119
+   }
+  ]
+ },
+ "R": {
+  "label": "Day 2<small>HIGH PROTEIN</small>",
+  "col": "#2BD46B",
+  "items": [
+   {
+    "t": 14.32,
+    "kind": "egg",
+    "x": 100,
+    "y": 710,
+    "s": 0.7,
+    "kcal": 78
+   },
+   {
+    "t": 14.42,
+    "kind": "egg",
+    "x": 200,
+    "y": 710,
+    "s": 0.7,
+    "kcal": 78
+   },
+   {
+    "t": 14.52,
+    "kind": "egg",
+    "x": 300,
+    "y": 710,
+    "s": 0.7,
+    "kcal": 77
+   },
+   {
+    "t": 14.65,
+    "kind": "bread",
+    "x": 430,
+    "y": 705,
+    "s": 0.5,
+    "kcal": 81
+   },
+   {
+    "t": 15.47,
+    "kind": "chicken",
+    "x": 140,
+    "y": 840,
+    "s": 0.6,
+    "kcal": 248
+   },
+   {
+    "t": 15.6,
+    "kind": "rice",
+    "x": 300,
+    "y": 845,
+    "s": 0.6,
+    "kcal": 260
+   },
+   {
+    "t": 15.73,
+    "kind": "broccoli",
+    "x": 440,
+    "y": 830,
+    "s": 0.8,
+    "kcal": 35
+   },
+   {
+    "t": 17.1,
+    "kind": "yogurt",
+    "x": 140,
+    "y": 945,
+    "s": 0.6,
+    "kcal": 148
+   },
+   {
+    "t": 17.25,
+    "kind": "straw",
+    "x": 260,
+    "y": 950,
+    "s": 1.3,
+    "kcal": 11
+   },
+   {
+    "t": 17.33,
+    "kind": "straw",
+    "x": 310,
+    "y": 950,
+    "s": 1.3,
+    "kcal": 11
+   },
+   {
+    "t": 17.41,
+    "kind": "straw",
+    "x": 360,
+    "y": 950,
+    "s": 1.3,
+    "kcal": 10
+   },
+   {
+    "t": 18.58,
+    "kind": "salmon",
+    "x": 150,
+    "y": 1030,
+    "s": 0.6,
+    "kcal": 309
+   },
+   {
+    "t": 18.72,
+    "kind": "potato",
+    "x": 300,
+    "y": 1035,
+    "s": 1.2,
+    "kcal": 108
+   },
+   {
+    "t": 18.82,
+    "kind": "potato",
+    "x": 360,
+    "y": 1035,
+    "s": 1.2,
+    "kcal": 107
+   },
+   {
+    "t": 18.95,
+    "kind": "beans",
+    "x": 450,
+    "y": 1025,
+    "s": 0.7,
+    "kcal": 35
+   }
+  ]
+ },
+ "lines": [
+  {
+   "side": "both",
+   "at": 0,
+   "text": ""
+  },
+  {
+   "side": "both",
+   "at": 1.78,
+   "text": "Look at your<br><span class='o'>protein</span>"
+  },
+  {
+   "side": "L",
+   "at": 2.86,
+   "text": "Day 1"
+  },
+  {
+   "side": "L",
+   "at": 3.55,
+   "text": "Oats, banana<br>+ honey"
+  },
+  {
+   "side": "L",
+   "at": 5.17,
+   "text": "Hummus +<br>avocado toast"
+  },
+  {
+   "side": "L",
+   "at": 6.77,
+   "text": "Almonds +<br>strawberries"
+  },
+  {
+   "side": "L",
+   "at": 8.22,
+   "text": "Pasta +<br>olive oil"
+  },
+  {
+   "side": "L",
+   "at": 9.64,
+   "text": "<span class='o'>1,583 kcal</span>"
+  },
+  {
+   "side": "L",
+   "at": 11.95,
+   "text": "Protein<br><span class='r'>47 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 13.62,
+   "text": "Day 2"
+  },
+  {
+   "side": "R",
+   "at": 14.32,
+   "text": "3 eggs<br>+ toast"
+  },
+  {
+   "side": "R",
+   "at": 15.47,
+   "text": "Chicken, rice<br>+ broccoli"
+  },
+  {
+   "side": "R",
+   "at": 17.1,
+   "text": "Greek yogurt<br>+ berries"
+  },
+  {
+   "side": "R",
+   "at": 18.58,
+   "text": "Salmon, potatoes<br>+ green beans"
+  },
+  {
+   "side": "R",
+   "at": 20.62,
+   "text": "<span class='g'>1,596 kcal</span>"
+  },
+  {
+   "side": "R",
+   "at": 23.09,
+   "text": "Protein<br><span class='g'>143 g</span>"
+  },
+  {
+   "side": "both",
+   "at": 25.26,
+   "text": "Same<br>calories"
+  },
+  {
+   "side": "both",
+   "at": 26.2,
+   "text": "<span class='g'>3\u00d7</span> the<br>protein"
+  },
+  {
+   "side": "both",
+   "at": 27.67,
+   "text": "Protein keeps<br>you <span class='g'>full</span> longer"
+  },
+  {
+   "side": "both",
+   "at": 29.35,
+   "text": "+ helps you keep<br>your <span class='o'>muscle</span>"
+  },
+  {
+   "side": "both",
+   "at": 31.25,
+   "text": "Save this day for<br>your <span class='o'>food shop</span>"
+  },
+  {
+   "side": "both",
+   "at": 33.09,
+   "text": "Want this done<br>for you <span class='o'>daily?</span>"
+  },
+  {
+   "side": "both",
+   "at": 34.45,
+   "text": "Early access<br><span class='o'>in bio</span>"
+  }
+ ]
+}

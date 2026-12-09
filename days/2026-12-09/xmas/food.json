@@ -1,0 +1,368 @@
+{
+ "series": "FAT LOSS TRAPS",
+ "ep": "09",
+ "hook": "Christmas dinner<br>on a <span class='o'>cut?</span>",
+ "css": "#hook{top:200px;font-size:100px}.lab{top:470px;font-size:58px}#div{top:470px;height:800px}.kc{top:1085px;font-size:116px}#cap{top:1285px;left:64px;right:140px;font-size:70px}svg>rect{fill:#0a0a0a}.lab small{font-size:24px;letter-spacing:.1em}body::after{content:'USDA /100 g: turkey breast roasted 147 kcal \u00b7 bread stuffing 177 \u00b7 pork sausage cooked 325 \u00b7 Brussels sprouts 36 \u00b7 butter 717 \u00b7 turkey gravy ~50 \u00b7 roast potatoes in oil 149 (UK CoFID)';position:absolute;left:0;right:80px;top:1450px;text-align:center;font-family:I;font-weight:600;font-size:19px;letter-spacing:.02em;color:#777;z-index:3;padding:0 40px}",
+ "panel": [
+  440,
+  840
+ ],
+ "endAt": 32.7,
+ "end": 33.95,
+ "endLine": "Save this for Christmas Day \ud83d\udccc",
+ "L": {
+  "label": "Plate 1<small>THE USUAL</small>",
+  "col": "#FF6A1A",
+  "items": [
+   {
+    "t": 4.37,
+    "kind": "turkey",
+    "x": 250,
+    "y": 700,
+    "s": 0.85,
+    "kcal": 147
+   },
+   {
+    "t": 4.6,
+    "kind": "gravy",
+    "x": 450,
+    "y": 715,
+    "s": 0.5,
+    "kcal": 30
+   },
+   {
+    "t": 5.85,
+    "kind": "potato",
+    "x": 100,
+    "y": 850,
+    "s": 1.4,
+    "kcal": 75
+   },
+   {
+    "t": 5.95,
+    "kind": "potato",
+    "x": 180,
+    "y": 835,
+    "s": 1.4,
+    "kcal": 75
+   },
+   {
+    "t": 6.05,
+    "kind": "potato",
+    "x": 260,
+    "y": 850,
+    "s": 1.4,
+    "kcal": 75
+   },
+   {
+    "t": 6.15,
+    "kind": "potato",
+    "x": 340,
+    "y": 835,
+    "s": 1.4,
+    "kcal": 74
+   },
+   {
+    "t": 6.25,
+    "kind": "potato",
+    "x": 420,
+    "y": 850,
+    "s": 1.4,
+    "kcal": 74
+   },
+   {
+    "t": 8.07,
+    "kind": "stuffing",
+    "x": 140,
+    "y": 960,
+    "s": 0.85,
+    "kcal": 266
+   },
+   {
+    "t": 8.73,
+    "kind": "sausage",
+    "x": 370,
+    "y": 935,
+    "s": 0.7,
+    "kcal": 163
+   },
+   {
+    "t": 8.85,
+    "kind": "sausage",
+    "x": 370,
+    "y": 985,
+    "s": 0.7,
+    "kcal": 162
+   },
+   {
+    "t": 9.82,
+    "kind": "sprout",
+    "x": 110,
+    "y": 1040,
+    "s": 0.9,
+    "kcal": 10
+   },
+   {
+    "t": 9.9,
+    "kind": "sprout",
+    "x": 165,
+    "y": 1045,
+    "s": 0.9,
+    "kcal": 10
+   },
+   {
+    "t": 9.98,
+    "kind": "sprout",
+    "x": 220,
+    "y": 1040,
+    "s": 0.9,
+    "kcal": 9
+   },
+   {
+    "t": 10.1,
+    "kind": "butter",
+    "x": 300,
+    "y": 1035,
+    "s": 0.6,
+    "kcal": 72
+   }
+  ]
+ },
+ "R": {
+  "label": "Plate 2<small>SAME FOODS, REBUILT</small>",
+  "col": "#2BD46B",
+  "items": [
+   {
+    "t": 14.49,
+    "kind": "gravy",
+    "x": 450,
+    "y": 715,
+    "s": 0.5,
+    "kcal": 30
+   },
+   {
+    "t": 15.47,
+    "kind": "turkey",
+    "x": 170,
+    "y": 690,
+    "s": 0.8,
+    "kcal": 147
+   },
+   {
+    "t": 15.6,
+    "kind": "turkey",
+    "x": 300,
+    "y": 730,
+    "s": 0.8,
+    "kcal": 147
+   },
+   {
+    "t": 16.53,
+    "kind": "potato",
+    "x": 150,
+    "y": 850,
+    "s": 1.4,
+    "kcal": 90
+   },
+   {
+    "t": 16.63,
+    "kind": "potato",
+    "x": 230,
+    "y": 850,
+    "s": 1.4,
+    "kcal": 89
+   },
+   {
+    "t": 17.84,
+    "kind": "stuffing",
+    "x": 140,
+    "y": 960,
+    "s": 0.55,
+    "kcal": 106
+   },
+   {
+    "t": 18.78,
+    "kind": "sausage",
+    "x": 370,
+    "y": 950,
+    "s": 0.7,
+    "kcal": 163
+   },
+   {
+    "t": 19.8,
+    "kind": "sprout",
+    "x": 110,
+    "y": 1040,
+    "s": 0.9,
+    "kcal": 9
+   },
+   {
+    "t": 19.86,
+    "kind": "sprout",
+    "x": 172,
+    "y": 1040,
+    "s": 0.9,
+    "kcal": 9
+   },
+   {
+    "t": 19.92,
+    "kind": "sprout",
+    "x": 234,
+    "y": 1040,
+    "s": 0.9,
+    "kcal": 9
+   },
+   {
+    "t": 19.98,
+    "kind": "sprout",
+    "x": 296,
+    "y": 1040,
+    "s": 0.9,
+    "kcal": 9
+   },
+   {
+    "t": 20.04,
+    "kind": "sprout",
+    "x": 358,
+    "y": 1040,
+    "s": 0.9,
+    "kcal": 9
+   },
+   {
+    "t": 20.1,
+    "kind": "sprout",
+    "x": 420,
+    "y": 1040,
+    "s": 0.9,
+    "kcal": 9
+   }
+  ]
+ },
+ "lines": [
+  {
+   "side": "both",
+   "at": 0,
+   "text": ""
+  },
+  {
+   "side": "both",
+   "at": 1.64,
+   "text": "You can keep<br><span class='o'>everything</span>"
+  },
+  {
+   "side": "L",
+   "at": 2.88,
+   "text": "Plate 1"
+  },
+  {
+   "side": "L",
+   "at": 3.62,
+   "text": "The<br><span class='o'>usual</span>"
+  },
+  {
+   "side": "L",
+   "at": 4.37,
+   "text": "Turkey<br><span class='o'>100 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 5.85,
+   "text": "Roast potatoes<br><span class='o'>250 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 8.07,
+   "text": "Stuffing<br><span class='o'>150 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 8.73,
+   "text": "2 sausages<br><span class='o'>100 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 9.82,
+   "text": "Buttered sprouts<br>+ gravy"
+  },
+  {
+   "side": "L",
+   "at": 11.36,
+   "text": "<span class='o'>1,242 kcal</span>"
+  },
+  {
+   "side": "R",
+   "at": 13.68,
+   "text": "Plate 2"
+  },
+  {
+   "side": "R",
+   "at": 14.49,
+   "text": "Same<br><span class='g'>foods</span>"
+  },
+  {
+   "side": "R",
+   "at": 15.47,
+   "text": "Turkey<br><span class='g'>200 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 16.53,
+   "text": "Roast potatoes<br><span class='g'>120 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 17.84,
+   "text": "Stuffing<br><span class='g'>60 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 18.78,
+   "text": "1 sausage<br><span class='g'>50 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 19.8,
+   "text": "Sprouts<br><span class='g'>150 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 20.79,
+   "text": "<span class='g'>826 kcal</span>"
+  },
+  {
+   "side": "both",
+   "at": 22.6,
+   "text": "<span class='g'>416</span> kcal<br>less"
+  },
+  {
+   "side": "both",
+   "at": 24.27,
+   "text": "Protein<br><span class='o'>64 g</span> \u2192 <span class='g'>80 g</span>"
+  },
+  {
+   "side": "both",
+   "at": 25.52,
+   "text": "Nothing<br><span class='o'>banned</span>"
+  },
+  {
+   "side": "both",
+   "at": 26.32,
+   "text": "Just a better-<br>built <span class='g'>plate</span>"
+  },
+  {
+   "side": "both",
+   "at": 27.77,
+   "text": "Save this for<br><span class='o'>Christmas Day</span>"
+  },
+  {
+   "side": "both",
+   "at": 29.24,
+   "text": "Tomorrow: the<br><span class='o'>office party</span> plate"
+  },
+  {
+   "side": "both",
+   "at": 31.16,
+   "text": "<span class='o'>Follow</span> so you<br>don't miss it"
+  }
+ ]
+}
