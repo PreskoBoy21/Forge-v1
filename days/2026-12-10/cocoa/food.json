@@ -1,0 +1,197 @@
+{
+ "series": "HIDDEN CALORIES",
+ "ep": "06",
+ "hook": "Hot chocolate<br>or a <span class='o'>cheeseburger?</span>",
+ "css": "#hook{top:200px;font-size:100px}.lab{top:470px;font-size:58px}#div{top:470px;height:800px}.kc{top:1085px;font-size:116px}#cap{top:1285px;left:64px;right:140px;font-size:70px}svg>rect{fill:#0a0a0a}.lab small{font-size:24px;letter-spacing:.1em}body::after{content:'USDA /100 g: whole milk 61 kcal · cocoa mix powder 398 · chocolate syrup 279 · canned whipped cream 257 · skim milk 34 · unsweetened cocoa 228 · sugar 387 · burger: bun 44 g 123 · beef patty 90 g 209 · cheddar 20 g 81 · ketchup 15 g 15';position:absolute;left:0;right:80px;top:1450px;text-align:center;font-family:I;font-weight:600;font-size:19px;letter-spacing:.02em;color:#777;z-index:3;padding:0 40px}",
+ "panel": [
+  440,
+  840
+ ],
+ "endAt": 29.8,
+ "end": 31.05,
+ "endLine": "Hot chocolate or burger? Comment 👇",
+ "L": {
+  "label": "Hot chocolate<small>BIG CAFÉ STYLE · 400 ML</small>",
+  "col": "#FF6A1A",
+  "items": [
+   {
+    "t": 5.25,
+    "kind": "cocoa",
+    "x": 270,
+    "y": 830,
+    "s": 1.6,
+    "kcal": 251,
+    "until": 20.25
+   },
+   {
+    "t": 7.19,
+    "kind": "choc",
+    "x": 110,
+    "y": 690,
+    "s": 0.6,
+    "kcal": 111,
+    "until": 20.25
+   },
+   {
+    "t": 8.05,
+    "kind": "sauce",
+    "x": 440,
+    "y": 700,
+    "s": 0.6,
+    "kcal": 56,
+    "until": 20.25
+   },
+   {
+    "t": 9.04,
+    "kind": "dollop",
+    "x": 440,
+    "y": 990,
+    "s": 0.7,
+    "kcal": 39,
+    "until": 20.25
+   },
+   {
+    "t": 20.25,
+    "kind": "mug",
+    "x": 270,
+    "y": 830,
+    "s": 1.6,
+    "kcal": 140
+   },
+   {
+    "t": 21.05,
+    "kind": "choc",
+    "x": 110,
+    "y": 690,
+    "s": 0.45,
+    "kcal": 23
+   },
+   {
+    "t": 21.74,
+    "kind": "sugar",
+    "x": 440,
+    "y": 700,
+    "s": 0.9,
+    "kcal": 31
+   }
+  ],
+  "label2": "Home-made<small>SKIM MILK · COCOA · 2 TSP SUGAR</small>",
+  "labelAt": 20.25
+ },
+ "R": {
+  "label": "Cheeseburger<small>BUN · BEEF · CHEDDAR · KETCHUP</small>",
+  "col": "#2BD46B",
+  "items": [
+   {
+    "t": 13.38,
+    "kind": "burger",
+    "x": 270,
+    "y": 840,
+    "s": 1.6,
+    "kcal": 428
+   }
+  ]
+ },
+ "lines": [
+  {
+   "side": "both",
+   "at": 0,
+   "text": ""
+  },
+  {
+   "side": "both",
+   "at": 1.97,
+   "text": "Which has<br><span class='o'>more</span>?"
+  },
+  {
+   "side": "L",
+   "at": 3.54,
+   "text": "Big café<br><span class='o'>hot chocolate</span>"
+  },
+  {
+   "side": "L",
+   "at": 5.25,
+   "text": "Whole milk<br><span class='o'>400 ml</span>"
+  },
+  {
+   "side": "L",
+   "at": 7.19,
+   "text": "Chocolate powder<br><span class='o'>28 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 8.05,
+   "text": "Chocolate syrup<br><span class='o'>20 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 9.04,
+   "text": "Whipped cream<br><span class='o'>15 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 10.35,
+   "text": "<span class='o'>457 kcal</span>"
+  },
+  {
+   "side": "R",
+   "at": 12.43,
+   "text": "The <span class='g'>cheese&shy;burger</span>"
+  },
+  {
+   "side": "R",
+   "at": 13.38,
+   "text": "Bun · beef<br>cheese · ketchup"
+  },
+  {
+   "side": "R",
+   "at": 15.66,
+   "text": "<span class='g'>428 kcal</span>"
+  },
+  {
+   "side": "both",
+   "at": 17.48,
+   "text": "Hot chocolate<br><span class='r'>+29 kcal</span>"
+  },
+  {
+   "side": "both",
+   "at": 19.06,
+   "text": "<span class='o'>Make it</span><br>at home"
+  },
+  {
+   "side": "L",
+   "at": 20.25,
+   "text": "Skim milk<br><span class='g'>400 ml</span>"
+  },
+  {
+   "side": "L",
+   "at": 21.05,
+   "text": "Cocoa<br><span class='g'>10 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 21.74,
+   "text": "Sugar<br><span class='g'>2 tsp · 8 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 22.95,
+   "text": "Home-made<br><span class='g'>194 kcal</span>"
+  },
+  {
+   "side": "both",
+   "at": 24.93,
+   "text": "Same <span class='o'>cosy</span> drink"
+  },
+  {
+   "side": "both",
+   "at": 25.99,
+   "text": "<span class='g'>263</span> kcal<br>less"
+  },
+  {
+   "side": "both",
+   "at": 28.19,
+   "text": "Save this for<br><span class='o'>cold nights</span>"
+  }
+ ]
+}

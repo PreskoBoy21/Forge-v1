@@ -1,0 +1,312 @@
+{
+ "series": "FAT LOSS TRAPS",
+ "ep": "10",
+ "hook": "Office Christmas<br>party <span class='o'>tonight?</span>",
+ "css": "#hook{top:200px;font-size:96px}.lab{top:470px;font-size:58px}#div{top:470px;height:800px}.kc{top:1085px;font-size:116px}#cap{top:1285px;left:64px;right:140px;font-size:70px}svg>rect{fill:#0a0a0a}.lab small{font-size:24px;letter-spacing:.1em}body::after{content:'USDA /100 g: pork sausage cooked 325 kcal · cheddar 403 · snack crackers 502 · potato chips 536 · milk chocolate 535 · roast chicken breast 165 · hummus 166 · cherry tomatoes 18';position:absolute;left:0;right:80px;top:1450px;text-align:center;font-family:I;font-weight:600;font-size:19px;letter-spacing:.02em;color:#777;z-index:3;padding:0 40px}",
+ "panel": [
+  440,
+  840
+ ],
+ "endAt": 31.0,
+ "end": 32.25,
+ "endLine": "Save this for your office party 📌",
+ "L": {
+  "label": "Plate 1<small>THE GRAZING PLATE</small>",
+  "col": "#FF6A1A",
+  "items": [
+   {
+    "t": 5.3,
+    "kind": "sausage",
+    "x": 110,
+    "y": 700,
+    "s": 0.55,
+    "kcal": 49
+   },
+   {
+    "t": 5.38,
+    "kind": "sausage",
+    "x": 210,
+    "y": 700,
+    "s": 0.55,
+    "kcal": 49
+   },
+   {
+    "t": 5.46,
+    "kind": "sausage",
+    "x": 110,
+    "y": 760,
+    "s": 0.55,
+    "kcal": 49
+   },
+   {
+    "t": 5.54,
+    "kind": "sausage",
+    "x": 210,
+    "y": 760,
+    "s": 0.55,
+    "kcal": 48
+   },
+   {
+    "t": 6.58,
+    "kind": "cheese",
+    "x": 360,
+    "y": 720,
+    "s": 0.7,
+    "kcal": 161
+   },
+   {
+    "t": 6.75,
+    "kind": "cracker",
+    "x": 330,
+    "y": 830,
+    "s": 0.75,
+    "kcal": 76
+   },
+   {
+    "t": 6.85,
+    "kind": "cracker",
+    "x": 440,
+    "y": 830,
+    "s": 0.75,
+    "kcal": 75
+   },
+   {
+    "t": 7.68,
+    "kind": "chips",
+    "x": 150,
+    "y": 920,
+    "s": 1.0,
+    "kcal": 214
+   },
+   {
+    "t": 9.13,
+    "kind": "choc",
+    "x": 380,
+    "y": 960,
+    "s": 0.85,
+    "kcal": 161
+   }
+  ]
+ },
+ "R": {
+  "label": "Plate 2<small>SAME PARTY, BUILT</small>",
+  "col": "#2BD46B",
+  "items": [
+   {
+    "t": 15.03,
+    "kind": "chicken",
+    "x": 170,
+    "y": 710,
+    "s": 0.85,
+    "kcal": 124
+   },
+   {
+    "t": 15.15,
+    "kind": "chicken",
+    "x": 360,
+    "y": 730,
+    "s": 0.85,
+    "kcal": 124
+   },
+   {
+    "t": 16.19,
+    "kind": "tomato",
+    "x": 80,
+    "y": 860,
+    "s": 1.1,
+    "kcal": 3
+   },
+   {
+    "t": 16.25,
+    "kind": "tomato",
+    "x": 130,
+    "y": 860,
+    "s": 1.1,
+    "kcal": 3
+   },
+   {
+    "t": 16.310000000000002,
+    "kind": "tomato",
+    "x": 180,
+    "y": 860,
+    "s": 1.1,
+    "kcal": 3
+   },
+   {
+    "t": 16.37,
+    "kind": "tomato",
+    "x": 230,
+    "y": 860,
+    "s": 1.1,
+    "kcal": 3
+   },
+   {
+    "t": 16.43,
+    "kind": "tomato",
+    "x": 280,
+    "y": 860,
+    "s": 1.1,
+    "kcal": 3
+   },
+   {
+    "t": 16.490000000000002,
+    "kind": "tomato",
+    "x": 330,
+    "y": 860,
+    "s": 1.1,
+    "kcal": 3
+   },
+   {
+    "t": 16.5,
+    "kind": "hummus",
+    "x": 420,
+    "y": 870,
+    "s": 0.7,
+    "kcal": 66
+   },
+   {
+    "t": 17.35,
+    "kind": "cheese",
+    "x": 140,
+    "y": 980,
+    "s": 0.5,
+    "kcal": 81
+   },
+   {
+    "t": 18.36,
+    "kind": "choc",
+    "x": 370,
+    "y": 980,
+    "s": 0.85,
+    "kcal": 161
+   }
+  ]
+ },
+ "lines": [
+  {
+   "side": "both",
+   "at": 0,
+   "text": ""
+  },
+  {
+   "side": "both",
+   "at": 1.6,
+   "text": "Don't <span class='o'>skip it</span>"
+  },
+  {
+   "side": "both",
+   "at": 2.61,
+   "text": "Build your<br><span class='o'>plate</span>"
+  },
+  {
+   "side": "L",
+   "at": 3.53,
+   "text": "Plate 1"
+  },
+  {
+   "side": "L",
+   "at": 4.34,
+   "text": "The <span class='o'>grazing</span> plate"
+  },
+  {
+   "side": "L",
+   "at": 5.3,
+   "text": "4 mini sausages<br><span class='o'>60 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 6.58,
+   "text": "Cheddar 40 g<br>+ crackers 30 g"
+  },
+  {
+   "side": "L",
+   "at": 7.68,
+   "text": "Chips<br><span class='o'>40 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 9.13,
+   "text": "Chocolate<br><span class='o'>30 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 10.07,
+   "text": "<span class='o'>882 kcal</span>"
+  },
+  {
+   "side": "L",
+   "at": 11.82,
+   "text": "Protein<br><span class='r'>28 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 13.5,
+   "text": "Plate 2"
+  },
+  {
+   "side": "R",
+   "at": 14.28,
+   "text": "Same <span class='g'>party</span>"
+  },
+  {
+   "side": "R",
+   "at": 15.03,
+   "text": "Chicken skewers<br><span class='g'>150 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 16.19,
+   "text": "Tomatoes 100 g<br>+ hummus 40 g"
+  },
+  {
+   "side": "R",
+   "at": 17.35,
+   "text": "Cheddar<br><span class='g'>20 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 18.36,
+   "text": "Keep the<br><span class='g'>chocolate</span>"
+  },
+  {
+   "side": "R",
+   "at": 19.5,
+   "text": "<span class='g'>574 kcal</span>"
+  },
+  {
+   "side": "both",
+   "at": 21.34,
+   "text": "<span class='g'>308</span> kcal<br>less"
+  },
+  {
+   "side": "both",
+   "at": 22.65,
+   "text": "Protein<br><span class='r'>28 g</span> → <span class='g'>58 g</span>"
+  },
+  {
+   "side": "both",
+   "at": 23.83,
+   "text": "<span class='o'>Protein</span> first"
+  },
+  {
+   "side": "both",
+   "at": 24.85,
+   "text": "Then the treat<br>you <span class='o'>love</span>"
+  },
+  {
+   "side": "both",
+   "at": 26.03,
+   "text": "Save this for your<br><span class='o'>office party</span>"
+  },
+  {
+   "side": "both",
+   "at": 27.67,
+   "text": "Tomorrow: Friday<br>night <span class='o'>takeout</span>"
+  },
+  {
+   "side": "both",
+   "at": 29.45,
+   "text": "<span class='o'>Follow</span> so you<br>don't miss it"
+  }
+ ]
+}
