@@ -1,0 +1,597 @@
+{
+ "series": "FAT LOSS TRAPS",
+ "ep": "12",
+ "hook": "Scale up <span class='o'>2 kg</span><br>after a cheat meal?",
+ "css": "#hook{top:200px;font-size:96px}.lab{top:470px;font-size:58px}#div{top:470px;height:800px}.kc{top:1085px;font-size:116px}#cap{top:1285px;left:64px;right:140px;font-size:70px}svg>rect{fill:#0a0a0a}.lab small{font-size:24px;letter-spacing:.1em}body::after{content:'1 kg body fat ≈ 7,700 kcal (common rule of thumb) · USDA: cheese pizza 266 kcal/100 g · regular beer 43 kcal/100 ml';position:absolute;left:0;right:80px;top:1450px;text-align:center;font-family:I;font-weight:600;font-size:19px;letter-spacing:.02em;color:#777;z-index:3;padding:0 40px}",
+ "panel": [
+  440,
+  840
+ ],
+ "endAt": 29.09,
+ "end": 30.34,
+ "endLine": "Save this for your Monday weigh-in 📌",
+ "L": {
+  "label": "Cheat meal<small>PIZZA + BEER NIGHT</small>",
+  "col": "#FF6A1A",
+  "items": [
+   {
+    "t": 5.8,
+    "kind": "pizza",
+    "x": 130,
+    "y": 730,
+    "s": 0.75,
+    "kcal": 285
+   },
+   {
+    "t": 5.92,
+    "kind": "pizza",
+    "x": 250,
+    "y": 730,
+    "s": 0.75,
+    "kcal": 285
+   },
+   {
+    "t": 6.04,
+    "kind": "pizza",
+    "x": 130,
+    "y": 880,
+    "s": 0.75,
+    "kcal": 284
+   },
+   {
+    "t": 6.16,
+    "kind": "pizza",
+    "x": 250,
+    "y": 880,
+    "s": 0.75,
+    "kcal": 284
+   },
+   {
+    "t": 7.23,
+    "kind": "beer",
+    "x": 400,
+    "y": 740,
+    "s": 0.85,
+    "kcal": 430
+   },
+   {
+    "t": 7.4,
+    "kind": "beer",
+    "x": 400,
+    "y": 920,
+    "s": 0.85,
+    "kcal": 430
+   }
+  ]
+ },
+ "R": {
+  "label": "2 kg of fat<small>WHAT IT WOULD TAKE</small>",
+  "col": "#FF4A4A",
+  "items": [
+   {
+    "t": 15.83,
+    "kind": "pizza",
+    "x": 70,
+    "y": 680,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 15.875,
+    "kind": "pizza",
+    "x": 120,
+    "y": 680,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 15.92,
+    "kind": "pizza",
+    "x": 170,
+    "y": 680,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 15.965,
+    "kind": "pizza",
+    "x": 220,
+    "y": 680,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.01,
+    "kind": "pizza",
+    "x": 270,
+    "y": 680,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.055,
+    "kind": "pizza",
+    "x": 320,
+    "y": 680,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.1,
+    "kind": "pizza",
+    "x": 370,
+    "y": 680,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.145,
+    "kind": "pizza",
+    "x": 420,
+    "y": 680,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.19,
+    "kind": "pizza",
+    "x": 470,
+    "y": 680,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.235,
+    "kind": "pizza",
+    "x": 70,
+    "y": 742,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.28,
+    "kind": "pizza",
+    "x": 120,
+    "y": 742,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.325,
+    "kind": "pizza",
+    "x": 170,
+    "y": 742,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.37,
+    "kind": "pizza",
+    "x": 220,
+    "y": 742,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.415,
+    "kind": "pizza",
+    "x": 270,
+    "y": 742,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.46,
+    "kind": "pizza",
+    "x": 320,
+    "y": 742,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.505,
+    "kind": "pizza",
+    "x": 370,
+    "y": 742,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.55,
+    "kind": "pizza",
+    "x": 420,
+    "y": 742,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.595,
+    "kind": "pizza",
+    "x": 470,
+    "y": 742,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.64,
+    "kind": "pizza",
+    "x": 70,
+    "y": 804,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.685,
+    "kind": "pizza",
+    "x": 120,
+    "y": 804,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.73,
+    "kind": "pizza",
+    "x": 170,
+    "y": 804,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.775,
+    "kind": "pizza",
+    "x": 220,
+    "y": 804,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.82,
+    "kind": "pizza",
+    "x": 270,
+    "y": 804,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.865,
+    "kind": "pizza",
+    "x": 320,
+    "y": 804,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.91,
+    "kind": "pizza",
+    "x": 370,
+    "y": 804,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 16.955,
+    "kind": "pizza",
+    "x": 420,
+    "y": 804,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.0,
+    "kind": "pizza",
+    "x": 470,
+    "y": 804,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.045,
+    "kind": "pizza",
+    "x": 70,
+    "y": 866,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.09,
+    "kind": "pizza",
+    "x": 120,
+    "y": 866,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.135,
+    "kind": "pizza",
+    "x": 170,
+    "y": 866,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.18,
+    "kind": "pizza",
+    "x": 220,
+    "y": 866,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.225,
+    "kind": "pizza",
+    "x": 270,
+    "y": 866,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.27,
+    "kind": "pizza",
+    "x": 320,
+    "y": 866,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.315,
+    "kind": "pizza",
+    "x": 370,
+    "y": 866,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.36,
+    "kind": "pizza",
+    "x": 420,
+    "y": 866,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.405,
+    "kind": "pizza",
+    "x": 470,
+    "y": 866,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.45,
+    "kind": "pizza",
+    "x": 70,
+    "y": 928,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.495,
+    "kind": "pizza",
+    "x": 120,
+    "y": 928,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.54,
+    "kind": "pizza",
+    "x": 170,
+    "y": 928,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.585,
+    "kind": "pizza",
+    "x": 220,
+    "y": 928,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.63,
+    "kind": "pizza",
+    "x": 270,
+    "y": 928,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.675,
+    "kind": "pizza",
+    "x": 320,
+    "y": 928,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.72,
+    "kind": "pizza",
+    "x": 370,
+    "y": 928,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.765,
+    "kind": "pizza",
+    "x": 420,
+    "y": 928,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.81,
+    "kind": "pizza",
+    "x": 470,
+    "y": 928,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.855,
+    "kind": "pizza",
+    "x": 70,
+    "y": 990,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.9,
+    "kind": "pizza",
+    "x": 120,
+    "y": 990,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.945,
+    "kind": "pizza",
+    "x": 170,
+    "y": 990,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 17.99,
+    "kind": "pizza",
+    "x": 220,
+    "y": 990,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 18.035,
+    "kind": "pizza",
+    "x": 270,
+    "y": 990,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 18.08,
+    "kind": "pizza",
+    "x": 320,
+    "y": 990,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 18.125,
+    "kind": "pizza",
+    "x": 370,
+    "y": 990,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 18.17,
+    "kind": "pizza",
+    "x": 420,
+    "y": 990,
+    "s": 0.36,
+    "kcal": 285
+   },
+   {
+    "t": 18.215,
+    "kind": "pizza",
+    "x": 470,
+    "y": 990,
+    "s": 0.36,
+    "kcal": 295
+   }
+  ]
+ },
+ "lines": [
+  {
+   "side": "both",
+   "at": 0,
+   "text": ""
+  },
+  {
+   "side": "both",
+   "at": 2.1,
+   "text": "Relax.<br>That's <span class='g'>not fat</span>"
+  },
+  {
+   "side": "both",
+   "at": 4.02,
+   "text": "Here's the <span class='o'>math</span>"
+  },
+  {
+   "side": "L",
+   "at": 4.94,
+   "text": "Your<br><span class='o'>cheat meal</span>"
+  },
+  {
+   "side": "L",
+   "at": 5.8,
+   "text": "4 slices pizza<br><span class='o'>4 × 107 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 7.23,
+   "text": "2 big beers<br><span class='o'>2 × 500 ml</span>"
+  },
+  {
+   "side": "L",
+   "at": 8.64,
+   "text": "≈ <span class='o'>2,000 kcal</span>"
+  },
+  {
+   "side": "L",
+   "at": 10.15,
+   "text": "Even if it's<br><span class='o'>all extra</span>"
+  },
+  {
+   "side": "L",
+   "at": 12.05,
+   "text": "= <span class='o'>0.26 kg</span><br>of fat. Max."
+  },
+  {
+   "side": "R",
+   "at": 14.55,
+   "text": "<span class='r'>2 kg</span> of fat?"
+  },
+  {
+   "side": "R",
+   "at": 15.83,
+   "text": "1 kg fat ≈ 7,700 kcal<br>→ <span class='r'>15,400 kcal</span>"
+  },
+  {
+   "side": "R",
+   "at": 18.55,
+   "text": "= <span class='r'>54 slices</span><br>of pizza"
+  },
+  {
+   "side": "both",
+   "at": 20.66,
+   "text": "So what's on<br>the <span class='o'>scale?</span>"
+  },
+  {
+   "side": "both",
+   "at": 21.81,
+   "text": "<span class='g'>Water</span><br>from carbs + salt"
+  },
+  {
+   "side": "both",
+   "at": 23.7,
+   "text": "+ <span class='g'>food</span> still<br>in your gut"
+  },
+  {
+   "side": "both",
+   "at": 25.07,
+   "text": "Eat <span class='g'>normally</span> again"
+  },
+  {
+   "side": "both",
+   "at": 26.05,
+   "text": "It drops in<br>a few <span class='g'>days</span>"
+  },
+  {
+   "side": "both",
+   "at": 27.26,
+   "text": "Save this for your<br><span class='o'>Monday weigh-in</span>"
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "series": "FAT LOSS TRAPS",
+ "ep": "11",
+ "hook": "Friday takeout<br>on a <span class='o'>cut?</span>",
+ "css": "#hook{top:200px;font-size:104px}.lab{top:470px;font-size:58px}#div{top:470px;height:800px}.kc{top:1085px;font-size:116px}#cap{top:1285px;left:64px;right:140px;font-size:70px}svg>rect{fill:#0a0a0a}.lab small{font-size:24px;letter-spacing:.1em}body::after{content:'USDA /100 g: Chinese restaurant fried rice 174 kcal · General Tso\\'s chicken 295 · egg roll 250 · steamed white rice 130 · chicken & vegetables 95';position:absolute;left:0;right:80px;top:1450px;text-align:center;font-family:I;font-weight:600;font-size:19px;letter-spacing:.02em;color:#777;z-index:3;padding:0 40px}",
+ "panel": [
+  440,
+  840
+ ],
+ "endAt": 26.03,
+ "end": 27.28,
+ "endLine": "Save this for Friday night 📌",
+ "L": {
+  "label": "Order 1<small>THE USUAL</small>",
+  "col": "#FF6A1A",
+  "items": [
+   {
+    "t": 4.06,
+    "kind": "friedrice",
+    "x": 150,
+    "y": 760,
+    "s": 1.25,
+    "kcal": 435
+   },
+   {
+    "t": 5.09,
+    "kind": "glazed",
+    "x": 385,
+    "y": 770,
+    "s": 1.2,
+    "kcal": 738
+   },
+   {
+    "t": 6.18,
+    "kind": "eggroll",
+    "x": 270,
+    "y": 960,
+    "s": 1.1,
+    "kcal": 223
+   }
+  ]
+ },
+ "R": {
+  "label": "Order 2<small>SAME TAKEOUT, SMARTER</small>",
+  "col": "#2BD46B",
+  "items": [
+   {
+    "t": 11.13,
+    "kind": "rice",
+    "x": 150,
+    "y": 760,
+    "s": 1.25,
+    "kcal": 260
+   },
+   {
+    "t": 12.11,
+    "kind": "chicken",
+    "x": 390,
+    "y": 740,
+    "s": 0.85,
+    "kcal": 287
+   },
+   {
+    "t": 12.25,
+    "kind": "broccoli",
+    "x": 340,
+    "y": 850,
+    "s": 1.0,
+    "kcal": 70
+   },
+   {
+    "t": 12.39,
+    "kind": "broccoli",
+    "x": 450,
+    "y": 855,
+    "s": 1.0,
+    "kcal": 70
+   },
+   {
+    "t": 14.11,
+    "kind": "eggroll",
+    "x": 270,
+    "y": 960,
+    "s": 1.1,
+    "kcal": 223
+   }
+  ]
+ },
+ "lines": [
+  {
+   "side": "both",
+   "at": 0,
+   "text": ""
+  },
+  {
+   "side": "both",
+   "at": 1.55,
+   "text": "Don't cancel it.<br>Change the <span class='o'>order</span>"
+  },
+  {
+   "side": "L",
+   "at": 3.44,
+   "text": "Order 1"
+  },
+  {
+   "side": "L",
+   "at": 4.06,
+   "text": "Fried rice<br><span class='o'>250 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 5.09,
+   "text": "General Tso's<br>chicken <span class='o'>250 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 6.18,
+   "text": "Egg roll<br><span class='o'>89 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 7.0,
+   "text": "<span class='o'>1,396 kcal</span>"
+  },
+  {
+   "side": "R",
+   "at": 9.62,
+   "text": "Order 2"
+  },
+  {
+   "side": "R",
+   "at": 10.26,
+   "text": "Same <span class='g'>takeout</span>"
+  },
+  {
+   "side": "R",
+   "at": 11.13,
+   "text": "Steamed rice<br><span class='g'>200 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 12.11,
+   "text": "Chicken &amp; veg<br><span class='g'>450 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 13.05,
+   "text": "Bigger <span class='g'>portion</span>"
+  },
+  {
+   "side": "R",
+   "at": 14.11,
+   "text": "Keep the<br><span class='g'>egg roll</span>"
+  },
+  {
+   "side": "R",
+   "at": 15.02,
+   "text": "<span class='g'>910 kcal</span>"
+  },
+  {
+   "side": "both",
+   "at": 16.47,
+   "text": "<span class='g'>486</span> kcal<br>less"
+  },
+  {
+   "side": "both",
+   "at": 18.14,
+   "text": "Protein<br>50 g → <span class='g'>50 g</span>"
+  },
+  {
+   "side": "both",
+   "at": 19.75,
+   "text": "Keep the takeout.<br>Change the <span class='o'>order</span>"
+  },
+  {
+   "side": "both",
+   "at": 21.39,
+   "text": "Save this for<br><span class='o'>Friday night</span>"
+  },
+  {
+   "side": "both",
+   "at": 22.78,
+   "text": "Tomorrow: the<br>weekend <span class='o'>breakfast</span>"
+  },
+  {
+   "side": "both",
+   "at": 24.52,
+   "text": "<span class='o'>Follow</span> so you<br>don't miss it"
+  }
+ ]
+}
