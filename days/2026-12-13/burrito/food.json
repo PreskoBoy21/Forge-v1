@@ -1,0 +1,267 @@
+{
+ "series": "HIDDEN CALORIES",
+ "ep": "07",
+ "hook": "Burrito or a<br>burrito <span class='o'>bowl?</span>",
+ "css": "#hook{top:200px;font-size:100px}.lab{top:470px;font-size:58px}#div{top:470px;height:800px}.kc{top:1085px;font-size:116px}#cap{top:1285px;left:64px;right:140px;font-size:70px}svg>rect{fill:#0a0a0a}.lab small{font-size:24px;letter-spacing:.1em}body::after{content:'USDA /100 g: flour tortilla ~300 kcal \u00b7 white rice cooked 130 \u00b7 black beans cooked 132 \u00b7 chicken breast roasted 165 \u00b7 cheddar 403 \u00b7 sour cream 198 \u00b7 guacamole ~160 \u00b7 salsa 28 \u00b7 romaine 17';position:absolute;left:0;right:80px;top:1450px;text-align:center;font-family:I;font-weight:600;font-size:19px;letter-spacing:.02em;color:#777;z-index:3;padding:0 40px}",
+ "panel": [
+  440,
+  840
+ ],
+ "endAt": 30.25,
+ "end": 31.5,
+ "endLine": "Save this for your next burrito run \ud83d\udccc",
+ "L": {
+  "label": "Burrito<small>THE USUAL</small>",
+  "col": "#FF6A1A",
+  "items": [
+   {
+    "t": 5.05,
+    "kind": "tortilla",
+    "x": 270,
+    "y": 1000,
+    "s": 1.0,
+    "kcal": 300
+   },
+   {
+    "t": 6.56,
+    "kind": "rice",
+    "x": 140,
+    "y": 720,
+    "s": 0.9,
+    "kcal": 195
+   },
+   {
+    "t": 7.19,
+    "kind": "blackbeans",
+    "x": 380,
+    "y": 720,
+    "s": 0.85,
+    "kcal": 132
+   },
+   {
+    "t": 8.13,
+    "kind": "chicken",
+    "x": 150,
+    "y": 840,
+    "s": 0.7,
+    "kcal": 198
+   },
+   {
+    "t": 8.81,
+    "kind": "cheddar",
+    "x": 390,
+    "y": 830,
+    "s": 0.6,
+    "kcal": 121
+   },
+   {
+    "t": 9.51,
+    "kind": "dollop",
+    "x": 160,
+    "y": 920,
+    "s": 0.6,
+    "kcal": 79
+   },
+   {
+    "t": 10.24,
+    "kind": "avocado",
+    "x": 390,
+    "y": 920,
+    "s": 0.5,
+    "kcal": 96
+   }
+  ]
+ },
+ "R": {
+  "label": "Bowl<small>SAME FILLINGS</small>",
+  "col": "#2BD46B",
+  "items": [
+   {
+    "t": 14.99,
+    "kind": "rice",
+    "x": 140,
+    "y": 720,
+    "s": 0.7,
+    "kcal": 130
+   },
+   {
+    "t": 15.86,
+    "kind": "blackbeans",
+    "x": 380,
+    "y": 720,
+    "s": 0.85,
+    "kcal": 132
+   },
+   {
+    "t": 16.81,
+    "kind": "chicken",
+    "x": 140,
+    "y": 840,
+    "s": 0.7,
+    "kcal": 149
+   },
+   {
+    "t": 16.93,
+    "kind": "chicken",
+    "x": 200,
+    "y": 880,
+    "s": 0.7,
+    "kcal": 148
+   },
+   {
+    "t": 17.75,
+    "kind": "cheddar",
+    "x": 390,
+    "y": 830,
+    "s": 0.6,
+    "kcal": 121
+   },
+   {
+    "t": 18.69,
+    "kind": "salsa",
+    "x": 150,
+    "y": 990,
+    "s": 0.7,
+    "kcal": 28
+   },
+   {
+    "t": 18.84,
+    "kind": "leaf",
+    "x": 280,
+    "y": 1000,
+    "s": 1.0,
+    "kcal": 10
+   },
+   {
+    "t": 19.98,
+    "kind": "avocado",
+    "x": 400,
+    "y": 960,
+    "s": 0.5,
+    "kcal": 96
+   }
+  ]
+ },
+ "lines": [
+  {
+   "side": "both",
+   "at": 0,
+   "text": ""
+  },
+  {
+   "side": "both",
+   "at": 1.82,
+   "text": "Same fillings.<br>Big <span class='o'>difference</span>"
+  },
+  {
+   "side": "L",
+   "at": 4.03,
+   "text": "The <span class='o'>burrito</span>"
+  },
+  {
+   "side": "L",
+   "at": 5.05,
+   "text": "Flour tortilla<br><span class='o'>100 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 6.56,
+   "text": "Rice<br><span class='o'>150 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 7.19,
+   "text": "Black beans<br><span class='o'>100 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 8.13,
+   "text": "Chicken<br><span class='o'>120 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 8.81,
+   "text": "Cheddar<br><span class='o'>30 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 9.51,
+   "text": "Sour cream<br><span class='o'>40 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 10.24,
+   "text": "Guac<br><span class='o'>60 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 11.03,
+   "text": "<span class='o'>1,121 kcal</span>"
+  },
+  {
+   "side": "R",
+   "at": 13.33,
+   "text": "The <span class='g'>bowl</span>"
+  },
+  {
+   "side": "R",
+   "at": 14.03,
+   "text": "No <span class='g'>tortilla</span>"
+  },
+  {
+   "side": "R",
+   "at": 14.99,
+   "text": "Rice<br><span class='g'>100 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 15.86,
+   "text": "Same beans<br><span class='g'>100 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 16.81,
+   "text": "Chicken<br><span class='g'>180 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 17.75,
+   "text": "Same cheddar<br><span class='g'>30 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 18.69,
+   "text": "Salsa + lettuce<br><span class='g'>100 g + 60 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 19.98,
+   "text": "Keep the<br><span class='g'>guac</span>"
+  },
+  {
+   "side": "R",
+   "at": 20.75,
+   "text": "<span class='g'>814 kcal</span>"
+  },
+  {
+   "side": "both",
+   "at": 22.53,
+   "text": "<span class='g'>307</span> kcal<br>less"
+  },
+  {
+   "side": "both",
+   "at": 24.06,
+   "text": "Protein<br>68 g \u2192 <span class='g'>78 g</span>"
+  },
+  {
+   "side": "both",
+   "at": 25.84,
+   "text": "Tortilla alone<br>\u2248 <span class='o'>300 kcal</span>"
+  },
+  {
+   "side": "both",
+   "at": 28.54,
+   "text": "Save this for your<br>next <span class='o'>burrito run</span>"
+  }
+ ]
+}

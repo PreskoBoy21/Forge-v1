@@ -1,0 +1,12 @@
+# 2026-12-13 run (Sun): both slots built + scheduled + weekly review
+- **12-12 run missing:** no days/2026-12-12, no commit, nothing scheduled/published on 12-12 → Saturday had 0 posts and the 12-11 'weekend breakfast' tease was delivered today.
+- Metricool: nothing scheduled 12-12..12-15 → built both. Queue: days/queue/2026-12-12.md (weekend breakfast, CTA) used at 18:00. No media/app/.
+- Followers IG 22 (±0) / TT 43 (+1 on 12-11) → week +4. Waitlist 0 rows. TT profile views 0.
+- 12-11 reels at ~37 h: takeout 376 IG (53.9% skip) / TT 629; scale 1,371 IG (41.4% skip, 8 shares) / TT 628.
+- 18:00 FAT LOSS TRAPS #13 big weekend breakfast (1,012 vs 698), CTA line, 18/20, 31.85 s → 465969205.
+- 20:30 HIDDEN CALORIES #07 burrito vs bowl (1,121 vs 814, +10 g P), 18/20, 31.5 s → 465969215.
+- Voice: 2 ElevenLabs generations (Ezra, eleven_v4, 1 each): 235 + 203 credits. Word timestamps from ElevenLabs mapped through tighten.py.
+- Engine: food.js + bakedbeans, blackbeans, cheddar icons (the old 'beans' icon is green beans).
+- Loudness: build.sh then +1.6 dB + alimiter → −14.3 / −14.2 LUFS.
+- No tease for 12-14 (follow-tease test trending KILL; Monday WEEK.md decides). Queue for 12-14 empty → Monday run writes from scratch.
+- Dashboard: no ArtifactData tool in this session → not updated.

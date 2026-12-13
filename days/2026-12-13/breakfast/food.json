@@ -1,0 +1,312 @@
+{
+ "series": "FAT LOSS TRAPS",
+ "ep": "13",
+ "hook": "Big weekend<br>breakfast on a <span class='o'>cut?</span>",
+ "css": "#hook{top:200px;font-size:100px}.lab{top:470px;font-size:58px}#div{top:470px;height:800px}.kc{top:1085px;font-size:116px}#cap{top:1285px;left:64px;right:140px;font-size:70px}svg>rect{fill:#0a0a0a}.lab small{font-size:24px;letter-spacing:.1em}body::after{content:'USDA /100 g: fried egg 196 kcal \u00b7 poached egg 143 \u00b7 pork sausage cooked 325 \u00b7 baked beans 94 \u00b7 white bread 266 \u00b7 wholewheat bread 252 \u00b7 butter 717 \u00b7 orange juice 45 \u00b7 tomato 18';position:absolute;left:0;right:80px;top:1450px;text-align:center;font-family:I;font-weight:600;font-size:19px;letter-spacing:.02em;color:#777;z-index:3;padding:0 40px}",
+ "panel": [
+  440,
+  840
+ ],
+ "endAt": 30.6,
+ "end": 31.85,
+ "endLine": "Save this for Sunday morning \ud83d\udccc",
+ "L": {
+  "label": "Plate 1<small>THE USUAL</small>",
+  "col": "#FF6A1A",
+  "items": [
+   {
+    "t": 4.72,
+    "kind": "egg",
+    "x": 130,
+    "y": 720,
+    "s": 0.9,
+    "kcal": 90
+   },
+   {
+    "t": 4.84,
+    "kind": "egg",
+    "x": 260,
+    "y": 720,
+    "s": 0.9,
+    "kcal": 90
+   },
+   {
+    "t": 5.72,
+    "kind": "sausage",
+    "x": 400,
+    "y": 700,
+    "s": 0.6,
+    "kcal": 163
+   },
+   {
+    "t": 5.84,
+    "kind": "sausage",
+    "x": 400,
+    "y": 750,
+    "s": 0.6,
+    "kcal": 162
+   },
+   {
+    "t": 6.94,
+    "kind": "bakedbeans",
+    "x": 140,
+    "y": 870,
+    "s": 0.85,
+    "kcal": 141
+   },
+   {
+    "t": 7.85,
+    "kind": "bread",
+    "x": 280,
+    "y": 880,
+    "s": 0.6,
+    "kcal": 77
+   },
+   {
+    "t": 7.97,
+    "kind": "bread",
+    "x": 370,
+    "y": 880,
+    "s": 0.6,
+    "kcal": 77
+   },
+   {
+    "t": 9.23,
+    "kind": "butter",
+    "x": 325,
+    "y": 980,
+    "s": 0.6,
+    "kcal": 100
+   },
+   {
+    "t": 9.93,
+    "kind": "juice",
+    "x": 440,
+    "y": 960,
+    "s": 0.6,
+    "kcal": 112
+   }
+  ]
+ },
+ "R": {
+  "label": "Plate 2<small>SAME BREAKFAST, SMARTER</small>",
+  "col": "#2BD46B",
+  "items": [
+   {
+    "t": 14.97,
+    "kind": "egg",
+    "x": 110,
+    "y": 700,
+    "s": 0.75,
+    "kcal": 72
+   },
+   {
+    "t": 15.07,
+    "kind": "egg",
+    "x": 220,
+    "y": 700,
+    "s": 0.75,
+    "kcal": 72
+   },
+   {
+    "t": 15.17,
+    "kind": "egg",
+    "x": 110,
+    "y": 790,
+    "s": 0.75,
+    "kcal": 71
+   },
+   {
+    "t": 15.270000000000001,
+    "kind": "egg",
+    "x": 220,
+    "y": 790,
+    "s": 0.75,
+    "kcal": 71
+   },
+   {
+    "t": 16.13,
+    "kind": "sausage",
+    "x": 400,
+    "y": 730,
+    "s": 0.6,
+    "kcal": 163
+   },
+   {
+    "t": 17.15,
+    "kind": "bakedbeans",
+    "x": 140,
+    "y": 900,
+    "s": 0.85,
+    "kcal": 141
+   },
+   {
+    "t": 18.02,
+    "kind": "bread",
+    "x": 310,
+    "y": 890,
+    "s": 0.6,
+    "kcal": 81
+   },
+   {
+    "t": 19.6,
+    "kind": "tomato",
+    "x": 410,
+    "y": 880,
+    "s": 1.2,
+    "kcal": 9
+   },
+   {
+    "t": 19.700000000000003,
+    "kind": "tomato",
+    "x": 460,
+    "y": 920,
+    "s": 1.2,
+    "kcal": 9
+   },
+   {
+    "t": 19.8,
+    "kind": "tomato",
+    "x": 410,
+    "y": 960,
+    "s": 1.2,
+    "kcal": 9
+   },
+   {
+    "t": 20.59,
+    "kind": "mug",
+    "x": 250,
+    "y": 1000,
+    "s": 0.55,
+    "kcal": 0
+   }
+  ]
+ },
+ "lines": [
+  {
+   "side": "both",
+   "at": 0,
+   "text": ""
+  },
+  {
+   "side": "both",
+   "at": 1.63,
+   "text": "Keep it.<br>Build it <span class='o'>smarter</span>"
+  },
+  {
+   "side": "L",
+   "at": 3.31,
+   "text": "Plate 1"
+  },
+  {
+   "side": "L",
+   "at": 4.03,
+   "text": "The <span class='o'>usual</span>"
+  },
+  {
+   "side": "L",
+   "at": 4.72,
+   "text": "2 fried eggs<br><span class='o'>92 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 5.72,
+   "text": "2 sausages<br><span class='o'>100 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 6.94,
+   "text": "Baked beans<br><span class='o'>150 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 7.85,
+   "text": "2 white toast<br><span class='o'>58 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 9.23,
+   "text": "+ butter<br><span class='o'>14 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 9.93,
+   "text": "Orange juice<br><span class='o'>250 ml</span>"
+  },
+  {
+   "side": "L",
+   "at": 11.41,
+   "text": "<span class='o'>1,012 kcal</span>"
+  },
+  {
+   "side": "R",
+   "at": 13.18,
+   "text": "Plate 2"
+  },
+  {
+   "side": "R",
+   "at": 14.0,
+   "text": "Same <span class='g'>breakfast</span>"
+  },
+  {
+   "side": "R",
+   "at": 14.97,
+   "text": "4 poached eggs<br><span class='g'>200 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 16.13,
+   "text": "1 sausage<br><span class='g'>50 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 17.15,
+   "text": "Same beans<br><span class='g'>150 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 18.02,
+   "text": "1 wholewheat<br>toast <span class='g'>32 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 19.6,
+   "text": "Grilled tomatoes<br><span class='g'>150 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 20.59,
+   "text": "Black <span class='g'>coffee</span>"
+  },
+  {
+   "side": "R",
+   "at": 21.57,
+   "text": "<span class='g'>698 kcal</span>"
+  },
+  {
+   "side": "both",
+   "at": 23.52,
+   "text": "<span class='g'>314</span> kcal<br>less"
+  },
+  {
+   "side": "both",
+   "at": 25.05,
+   "text": "Protein<br>45 g \u2192 <span class='g'>47 g</span>"
+  },
+  {
+   "side": "both",
+   "at": 26.43,
+   "text": "Save this for<br><span class='o'>Sunday morning</span>"
+  },
+  {
+   "side": "both",
+   "at": 27.74,
+   "text": "Want this done<br>for you <span class='o'>daily?</span>"
+  },
+  {
+   "side": "both",
+   "at": 28.98,
+   "text": "<span class='o'>Early access</span><br>in bio"
+  }
+ ]
+}
