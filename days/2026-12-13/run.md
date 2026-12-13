@@ -9,4 +9,4 @@
 - Engine: food.js + bakedbeans, blackbeans, cheddar icons (the old 'beans' icon is green beans).
 - Loudness: build.sh then +1.6 dB + alimiter → −14.3 / −14.2 LUFS.
 - No tease for 12-14 (follow-tease test trending KILL; Monday WEEK.md decides). Queue for 12-14 empty → Monday run writes from scratch.
-- Dashboard: no ArtifactData tool in this session → not updated.
+- Dashboard: board/today + board/stats updated via artifacts db_write.
