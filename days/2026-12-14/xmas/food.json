@@ -1,0 +1,261 @@
+{
+ "series": "FAT LOSS TRAPS",
+ "ep": "15",
+ "hook": "Gain <span class='o'>3 kg</span><br>over Christmas?",
+ "css": "#hook{top:200px;font-size:100px}.lab{top:470px;font-size:58px}#div{top:470px;height:800px}.kc{top:1085px;font-size:116px}#cap{top:1285px;left:64px;right:140px;font-size:70px}svg>rect{fill:#0a0a0a}.lab small{font-size:24px;letter-spacing:.1em}body::after{content:'1 kg body fat \u2248 7,700 kcal (common rule of thumb) \u00b7 example: eat 4,000 vs 2,500 maintenance = +1,500 \u00b7 study: average holiday gain \u2248 0.4 kg (Yanovski 2000, NEJM)';position:absolute;left:0;right:80px;top:1450px;text-align:center;font-family:I;font-weight:600;font-size:19px;letter-spacing:.02em;color:#777;z-index:3;padding:0 40px}",
+ "panel": [
+  440,
+  840
+ ],
+ "endAt": 35.75,
+ "end": 37.0,
+ "endLine": "Save this for December 27th \ud83d\udccc",
+ "L": {
+  "label": "3 feast days<small>+1,500 KCAL EACH</small>",
+  "col": "#FF6A1A",
+  "items": [
+   {
+    "t": 5.98,
+    "kind": "turkey",
+    "x": 150,
+    "y": 740,
+    "s": 0.9,
+    "kcal": 1500
+   },
+   {
+    "t": 6.85,
+    "kind": "stuffing",
+    "x": 390,
+    "y": 740,
+    "s": 0.9,
+    "kcal": 1500
+   },
+   {
+    "t": 7.65,
+    "kind": "cookie",
+    "x": 270,
+    "y": 910,
+    "s": 1.3,
+    "kcal": 1500
+   }
+  ]
+ },
+ "R": {
+  "label": "3 kg of fat<small>WHAT IT WOULD TAKE</small>",
+  "col": "#FF4A4A",
+  "items": [
+   {
+    "t": 17.96,
+    "kind": "turkey",
+    "x": 80,
+    "y": 700,
+    "s": 0.45,
+    "kcal": 1540
+   },
+   {
+    "t": 18.06,
+    "kind": "turkey",
+    "x": 175,
+    "y": 700,
+    "s": 0.45,
+    "kcal": 1540
+   },
+   {
+    "t": 18.16,
+    "kind": "turkey",
+    "x": 270,
+    "y": 700,
+    "s": 0.45,
+    "kcal": 1540
+   },
+   {
+    "t": 18.26,
+    "kind": "turkey",
+    "x": 365,
+    "y": 700,
+    "s": 0.45,
+    "kcal": 1540
+   },
+   {
+    "t": 18.36,
+    "kind": "turkey",
+    "x": 460,
+    "y": 700,
+    "s": 0.45,
+    "kcal": 1540
+   },
+   {
+    "t": 18.46,
+    "kind": "turkey",
+    "x": 80,
+    "y": 800,
+    "s": 0.45,
+    "kcal": 1540
+   },
+   {
+    "t": 18.56,
+    "kind": "turkey",
+    "x": 175,
+    "y": 800,
+    "s": 0.45,
+    "kcal": 1540
+   },
+   {
+    "t": 18.66,
+    "kind": "turkey",
+    "x": 270,
+    "y": 800,
+    "s": 0.45,
+    "kcal": 1540
+   },
+   {
+    "t": 18.76,
+    "kind": "turkey",
+    "x": 365,
+    "y": 800,
+    "s": 0.45,
+    "kcal": 1540
+   },
+   {
+    "t": 18.86,
+    "kind": "turkey",
+    "x": 460,
+    "y": 800,
+    "s": 0.45,
+    "kcal": 1540
+   },
+   {
+    "t": 18.96,
+    "kind": "turkey",
+    "x": 80,
+    "y": 900,
+    "s": 0.45,
+    "kcal": 1540
+   },
+   {
+    "t": 19.06,
+    "kind": "turkey",
+    "x": 175,
+    "y": 900,
+    "s": 0.45,
+    "kcal": 1540
+   },
+   {
+    "t": 19.16,
+    "kind": "turkey",
+    "x": 270,
+    "y": 900,
+    "s": 0.45,
+    "kcal": 1540
+   },
+   {
+    "t": 19.26,
+    "kind": "turkey",
+    "x": 365,
+    "y": 900,
+    "s": 0.45,
+    "kcal": 1540
+   },
+   {
+    "t": 19.36,
+    "kind": "turkey",
+    "x": 460,
+    "y": 900,
+    "s": 0.45,
+    "kcal": 1540
+   }
+  ]
+ },
+ "lines": [
+  {
+   "side": "both",
+   "at": 0,
+   "text": ""
+  },
+  {
+   "side": "both",
+   "at": 2.39,
+   "text": "Relax.<br>Here's the <span class='o'>math</span>"
+  },
+  {
+   "side": "L",
+   "at": 4.45,
+   "text": "3 big<br><span class='o'>feast days</span>"
+  },
+  {
+   "side": "L",
+   "at": 5.98,
+   "text": "Christmas Eve<br><span class='o'>+1,500</span>"
+  },
+  {
+   "side": "L",
+   "at": 6.85,
+   "text": "Christmas Day<br><span class='o'>+1,500</span>"
+  },
+  {
+   "side": "L",
+   "at": 7.65,
+   "text": "Boxing Day<br><span class='o'>+1,500</span>"
+  },
+  {
+   "side": "L",
+   "at": 8.81,
+   "text": "1,500 kcal over<br><span class='o'>each day</span>"
+  },
+  {
+   "side": "L",
+   "at": 11.7,
+   "text": "<span class='o'>+4,500 kcal</span><br>in total"
+  },
+  {
+   "side": "L",
+   "at": 14.18,
+   "text": "\u2248 <span class='o'>0.6 kg</span><br>of fat"
+  },
+  {
+   "side": "R",
+   "at": 16.4,
+   "text": "<span class='r'>3 kg</span> of fat?"
+  },
+  {
+   "side": "R",
+   "at": 17.53,
+   "text": "1 kg fat \u2248 7,700 kcal<br>\u2192 <span class='r'>23,100 kcal</span>"
+  },
+  {
+   "side": "R",
+   "at": 20.57,
+   "text": "= <span class='r'>15 feast days</span><br>in a row"
+  },
+  {
+   "side": "both",
+   "at": 23.22,
+   "text": "So why does<br>the <span class='o'>scale jump?</span>"
+  },
+  {
+   "side": "both",
+   "at": 24.72,
+   "text": "<span class='g'>Water</span><br>from carbs + salt"
+  },
+  {
+   "side": "both",
+   "at": 26.54,
+   "text": "+ <span class='g'>food</span> still<br>in your gut"
+  },
+  {
+   "side": "both",
+   "at": 28.14,
+   "text": "Water's gone in<br>a few <span class='g'>days</span>"
+  },
+  {
+   "side": "both",
+   "at": 29.69,
+   "text": "0.6 kg \u2248 <span class='g'>9 days</span><br>at \u2212500 kcal/day"
+  },
+  {
+   "side": "both",
+   "at": 33.79,
+   "text": "Save this for<br><span class='o'>December 27th</span>"
+  }
+ ]
+}

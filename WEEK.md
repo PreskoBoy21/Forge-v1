@@ -52,3 +52,22 @@
 **Targets:** North Star ≥ +10 · IG food reels avg ≥ 1,100 · saves+shares ≥ 4 per 1k IG views · first waitlist sign-up.
 **Mix:** up to 14 food/fat-loss reels; every 5th = '1-in-5' CTA reel (12-07 18:00, then ~12-09 20:30, ~12-12 18:00); every 2nd reel ends on a save-worthy list said out loud; December triggers (Christmas cookies, party food) where numbers are USDA-checkable.
 **Waiting on Presko (2nd week):** IG + TT bios → early/?src=ig / ?src=tt (tagged IG web visitors still land on /app); real iOS screen recordings in media/app/; Stripe founder offer.
+
+## Week of 2026-12-14 — NEW PLAN week 4 (Chief Marketing Agent, Mon 2026-12-14)
+**Last week (12 posts 12-07..12-13; no posts 12-12 — run missing; IG at 13 h–7 d old):**
+| slot / format | IG views (each) | IG avg | IG median | TT avg | IG saves+shares per 1k |
+|---|---|---|---|---|---|
+| 18:00 food (food.html; 2 CTA) | 156 (CTA) · 1,167 · 1,323 · 1,220 · 379 · 596 (CTA, 15 h) | 807 | 881 | 627 | 1.0 |
+| 20:30 food (food.html; 1 CTA) | 1,485 · 1,082 · 428 (CTA) · 1,393 · 1,414 · 1,354 (13 h) | 1,193 | 1,374 | 639 | 4.0 |
+- Totals: IG 11,997 views (avg 1,000; week before 1,116), TikTok 7,599 (avg 633, flat for the 4th week). Saves+shares 2.7 per 1k IG views (18 saves + 14 shares; target 4 → missed). IG comments: 3 on 12 reels.
+- Best: pasta night 1,485 · scale after a cheat meal 1,414 (8 shares) · hot chocolate 1,393 (5 shares) · burrito 1,354 at only 13 h. Worst: cheese + nuts CTA 156 (66% skip), takeout 379 (54% skip), eating clean CTA 428.
+- **North Star (new followers/week): +5** — IG 20 → 22 (+2), TikTok 41 → 44 (+3). Week before +4.
+- **Waitlist sign-ups by source: 0** (table still empty, 20 days). Web app 7 d: 1 untagged visitor. Bio link clicks not exposed by Metricool.
+- **Format verdicts:** food.html food/fat-loss reels KEEP (reconfirmed, 32 posts). 'Relief math' (scale 1,414 / 8 shares; weekend trap 16 shares): 2 posts → no verdict yet. CTA reels opening on a protein claim: 3 of 3 under 450 IG → KILL that opener (CTA reels open on a named meal; weekend breakfast 596 at 15 h — judge at 48 h).
+- **Last week's test (follow-tease ending): KILL.** North Star +5 vs +4 (target +10); teased reels didn't open faster (takeout 379 after its tease). Teases removed from scripts.
+- **Slots:** 20:30 out-earned 18:00 on IG this week (median 1,374 vs 881; TT identical) and nothing suggests cannibalisation → **keep 2 reels/day (18:00 + 20:30) this week**, same quality gate; skip 20:30 on any day it can't reach 14/20. Caveat stays: volume isn't the bottleneck, profile → follow → bio click is.
+**This week's ONE test (ICE): 'Comment a meal' request loop** — every value reel's spoken + caption CTA asks Alex to comment a meal/food he wants compared ("Comment your go-to order — I'll build the smarter version"); the run picks the most-named real comment (read-only, no replies, quoted without username) for a later reel. Impact 7 × Confidence 5 × Ease 9 = 315 (beat 'relief math every 2–3 days' 6×6×9 = 324 — already the standing content change, so not a test; IG Trial Reels 5×4×8 = 160; pinned 'start here' reel 6×4×5 = 120 needs Presko).
+- Hypothesis: ≥ 10 comments across IG + TT this week (vs ~3 IG last week) and North Star ≥ +8, without a rise in 3-s skip. Judge Mon 12-21. Starts 12-15 (today's reels were already rendered with save CTAs).
+**Targets:** North Star ≥ +8 · IG avg ≥ 1,100 at 48 h · saves+shares ≥ 4 per 1k · ≥ 10 comments · first waitlist sign-up.
+**Mix:** up to 14 food/fat-loss reels, Christmas named moments (market, mulled wine, leftovers, Christmas Eve dinner, NYE drinks), one 'relief math' reel every 2–3 days, 1-in-5 CTA reel (~12-16, ~12-19) opening on a named meal.
+**Waiting on Presko (3rd week):** confirm IG + TT bios link to early/?src=ig / ?src=tt and that the form writes to the waitlist table (0 rows in 20 days); real iOS screen recordings in media/app/; Stripe founder offer.
