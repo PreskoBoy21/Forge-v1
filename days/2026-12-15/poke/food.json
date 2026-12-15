@@ -1,0 +1,248 @@
+{
+ "series": "HIDDEN CALORIES",
+ "ep": "08",
+ "hook": "Poke bowl<br><span class='o'>on a cut?</span>",
+ "css": "#hook{top:200px;font-size:100px}.lab{top:470px;font-size:58px}#div{top:470px;height:800px}.kc{top:1085px;font-size:116px}#cap{top:1285px;left:64px;right:140px;font-size:70px}svg>rect{fill:#0a0a0a}.lab small{font-size:24px;letter-spacing:.1em}body::after{content:'USDA /100 g: cooked white rice 130 kcal · farmed salmon raw 208 · avocado 160 · mayonnaise 680 · sriracha 93 · soy sauce 53 · cucumber 15 · 0% Greek yogurt 59 · shop bowls vary';position:absolute;left:0;right:80px;top:1450px;text-align:center;font-family:I;font-weight:600;font-size:19px;letter-spacing:.02em;color:#777;z-index:3;padding:0 40px}",
+ "panel": [
+  440,
+  840
+ ],
+ "endAt": 29.3,
+ "end": 30.55,
+ "endLine": "Bowl 1 or bowl 2? Comment 👇",
+ "L": {
+  "label": "Bowl 1<small>THE USUAL</small>",
+  "col": "#FF6A1A",
+  "items": [
+   {
+    "t": 4.66,
+    "kind": "rice",
+    "x": 260,
+    "y": 930,
+    "s": 1.6,
+    "kcal": 325
+   },
+   {
+    "t": 6.08,
+    "kind": "salmon",
+    "x": 180,
+    "y": 760,
+    "s": 0.9,
+    "kcal": 250
+   },
+   {
+    "t": 6.74,
+    "kind": "avocado",
+    "x": 400,
+    "y": 760,
+    "s": 0.8,
+    "kcal": 112
+   },
+   {
+    "t": 7.59,
+    "kind": "spicymayo",
+    "x": 300,
+    "y": 660,
+    "s": 0.9,
+    "kcal": 175
+   },
+   {
+    "t": 8.6,
+    "kind": "soy",
+    "x": 420,
+    "y": 1000,
+    "s": 0.7,
+    "kcal": 8
+   }
+  ]
+ },
+ "R": {
+  "label": "Bowl 2<small>SAME BOWL</small>",
+  "col": "#2BD46B",
+  "items": [
+   {
+    "t": 12.71,
+    "kind": "rice",
+    "x": 260,
+    "y": 940,
+    "s": 1.1,
+    "kcal": 195
+   },
+   {
+    "t": 13.51,
+    "kind": "salmon",
+    "x": 170,
+    "y": 760,
+    "s": 1.0,
+    "kcal": 156
+   },
+   {
+    "t": 13.63,
+    "kind": "salmon",
+    "x": 200,
+    "y": 690,
+    "s": 1.0,
+    "kcal": 156
+   },
+   {
+    "t": 14.46,
+    "kind": "avocado",
+    "x": 410,
+    "y": 770,
+    "s": 0.55,
+    "kcal": 56
+   },
+   {
+    "t": 15.49,
+    "kind": "cucumber",
+    "x": 400,
+    "y": 900,
+    "s": 0.9,
+    "kcal": 12
+   },
+   {
+    "t": 16.9,
+    "kind": "dollop",
+    "x": 320,
+    "y": 680,
+    "s": 0.7,
+    "kcal": 20
+   },
+   {
+    "t": 18.63,
+    "kind": "soy",
+    "x": 110,
+    "y": 990,
+    "s": 0.7,
+    "kcal": 8
+   }
+  ]
+ },
+ "lines": [
+  {
+   "side": "both",
+   "at": 0,
+   "text": ""
+  },
+  {
+   "side": "both",
+   "at": 1.19,
+   "text": "Healthy, right?"
+  },
+  {
+   "side": "both",
+   "at": 2.13,
+   "text": "Check the <span class='o'>sauce</span>"
+  },
+  {
+   "side": "L",
+   "at": 3.05,
+   "text": "Bowl 1"
+  },
+  {
+   "side": "L",
+   "at": 3.86,
+   "text": "The <span class='o'>usual</span>"
+  },
+  {
+   "side": "L",
+   "at": 4.66,
+   "text": "Big scoop of rice<br><span class='o'>250 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 6.08,
+   "text": "Salmon<br><span class='o'>120 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 6.74,
+   "text": "Avocado<br><span class='o'>70 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 7.59,
+   "text": "Spicy mayo<br><span class='o'>30 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 8.6,
+   "text": "Soy sauce<br><span class='o'>15 ml</span>"
+  },
+  {
+   "side": "L",
+   "at": 9.44,
+   "text": "<span class='o'>870 kcal</span>"
+  },
+  {
+   "side": "R",
+   "at": 11.1,
+   "text": "Bowl 2"
+  },
+  {
+   "side": "R",
+   "at": 11.95,
+   "text": "Same <span class='g'>bowl</span>"
+  },
+  {
+   "side": "R",
+   "at": 12.71,
+   "text": "Less rice<br><span class='g'>150 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 13.51,
+   "text": "More salmon<br><span class='g'>150 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 14.46,
+   "text": "Half the avocado<br><span class='g'>35 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 15.49,
+   "text": "Cucumber + greens<br><span class='g'>80 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 16.9,
+   "text": "Spicy yogurt, not mayo<br><span class='g'>30 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 18.63,
+   "text": "Same <span class='g'>soy sauce</span>"
+  },
+  {
+   "side": "R",
+   "at": 19.75,
+   "text": "<span class='g'>603 kcal</span>"
+  },
+  {
+   "side": "both",
+   "at": 21.4,
+   "text": "<span class='g'>267</span> kcal<br>less"
+  },
+  {
+   "side": "both",
+   "at": 23.15,
+   "text": "Protein<br>~34 g → <span class='g'>~40 g</span>"
+  },
+  {
+   "side": "both",
+   "at": 24.36,
+   "text": "Bowl 1 or 2?<br><span class='o'>Comment</span> 👇"
+  },
+  {
+   "side": "both",
+   "at": 26.3,
+   "text": "Want this done<br>for you <span class='o'>daily?</span>"
+  },
+  {
+   "side": "both",
+   "at": 27.51,
+   "text": "<span class='o'>Early access</span><br>in bio"
+  }
+ ]
+}
