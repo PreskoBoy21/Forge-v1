@@ -1,0 +1,222 @@
+{
+ "series": "HIDDEN CALORIES",
+ "ep": "09",
+ "hook": "Avocado toast<br><span class='o'>on a cut?</span>",
+ "css": "#hook{top:200px;font-size:100px}.lab{top:470px;font-size:58px}#div{top:470px;height:800px}.kc{top:1085px;font-size:116px}#cap{top:1285px;left:64px;right:140px;font-size:70px}svg>rect{fill:#0a0a0a}.lab small{font-size:24px;letter-spacing:.1em}body::after{content:'USDA /100 g: sourdough (French bread) 272 kcal · avocado 160 · olive oil 884 · feta 264 · poached egg 143 · cherry tomatoes 18';position:absolute;left:0;right:80px;top:1450px;text-align:center;font-family:I;font-weight:600;font-size:19px;letter-spacing:.02em;color:#777;z-index:3;padding:0 40px}",
+ "panel": [
+  440,
+  840
+ ],
+ "endAt": 31.6,
+ "end": 32.85,
+ "endLine": "Comment your go-to breakfast 👇",
+ "L": {
+  "label": "Plate 1<small>THE BRUNCH CLASSIC</small>",
+  "col": "#FF6A1A",
+  "items": [
+   {
+    "t": 5.34,
+    "kind": "bread",
+    "x": 200,
+    "y": 760,
+    "s": 1.0,
+    "kcal": 272
+   },
+   {
+    "t": 7.08,
+    "kind": "avocado",
+    "x": 400,
+    "y": 720,
+    "s": 0.9,
+    "kcal": 224
+   },
+   {
+    "t": 8.34,
+    "kind": "oil",
+    "x": 420,
+    "y": 940,
+    "s": 0.8,
+    "kcal": 124
+   },
+   {
+    "t": 9.69,
+    "kind": "feta",
+    "x": 190,
+    "y": 960,
+    "s": 0.8,
+    "kcal": 79
+   }
+  ]
+ },
+ "R": {
+  "label": "Plate 2<small>SAME TOAST</small>",
+  "col": "#2BD46B",
+  "items": [
+   {
+    "t": 14.03,
+    "kind": "bread",
+    "x": 200,
+    "y": 760,
+    "s": 0.75,
+    "kcal": 136
+   },
+   {
+    "t": 14.89,
+    "kind": "avocado",
+    "x": 400,
+    "y": 720,
+    "s": 0.6,
+    "kcal": 112
+   },
+   {
+    "t": 17.46,
+    "kind": "egg",
+    "x": 140,
+    "y": 940,
+    "s": 0.6,
+    "kcal": 72
+   },
+   {
+    "t": 17.56,
+    "kind": "egg",
+    "x": 250,
+    "y": 960,
+    "s": 0.6,
+    "kcal": 72
+   },
+   {
+    "t": 17.66,
+    "kind": "egg",
+    "x": 360,
+    "y": 940,
+    "s": 0.6,
+    "kcal": 71
+   },
+   {
+    "t": 18.67,
+    "kind": "cherrytom",
+    "x": 420,
+    "y": 830,
+    "s": 0.7,
+    "kcal": 14
+   }
+  ]
+ },
+ "lines": [
+  {
+   "side": "both",
+   "at": 0,
+   "text": ""
+  },
+  {
+   "side": "both",
+   "at": 1.62,
+   "text": "Keep it.<br>Build it <span class='o'>smarter</span>"
+  },
+  {
+   "side": "L",
+   "at": 3.27,
+   "text": "Plate 1"
+  },
+  {
+   "side": "L",
+   "at": 4.02,
+   "text": "The <span class='o'>brunch classic</span>"
+  },
+  {
+   "side": "L",
+   "at": 5.34,
+   "text": "Sourdough, 2 slices<br><span class='o'>100 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 7.08,
+   "text": "A whole avocado<br><span class='o'>140 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 8.34,
+   "text": "Olive oil drizzle<br><span class='o'>1 tbsp · 14 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 9.69,
+   "text": "Feta<br><span class='o'>30 g</span>"
+  },
+  {
+   "side": "L",
+   "at": 10.51,
+   "text": "<span class='o'>699 kcal</span>"
+  },
+  {
+   "side": "R",
+   "at": 12.25,
+   "text": "Plate 2"
+  },
+  {
+   "side": "R",
+   "at": 13.09,
+   "text": "Same <span class='g'>toast</span>"
+  },
+  {
+   "side": "R",
+   "at": 14.03,
+   "text": "1 slice<br><span class='g'>50 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 14.89,
+   "text": "Half the avocado<br><span class='g'>70 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 16.04,
+   "text": "<span class='g'>No</span> oil"
+  },
+  {
+   "side": "R",
+   "at": 16.84,
+   "text": "<span class='g'>No</span> feta"
+  },
+  {
+   "side": "R",
+   "at": 17.46,
+   "text": "3 poached eggs<br><span class='g'>150 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 18.67,
+   "text": "Cherry tomatoes<br><span class='g'>80 g</span>"
+  },
+  {
+   "side": "R",
+   "at": 19.61,
+   "text": "<span class='g'>477 kcal</span>"
+  },
+  {
+   "side": "both",
+   "at": 21.62,
+   "text": "<span class='g'>222</span> kcal<br>less"
+  },
+  {
+   "side": "both",
+   "at": 23.15,
+   "text": "Protein<br>~18 g → <span class='g'>~26 g</span>"
+  },
+  {
+   "side": "both",
+   "at": 24.6,
+   "text": "Oil + extra avocado<br>= <span class='o'>236 kcal</span>"
+  },
+  {
+   "side": "both",
+   "at": 28.12,
+   "text": "What's your<br><span class='o'>go-to breakfast?</span>"
+  },
+  {
+   "side": "both",
+   "at": 29.49,
+   "text": "Comment it.<br>I'll build the <span class='o'>smarter</span> one"
+  }
+ ]
+}
